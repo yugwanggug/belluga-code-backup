@@ -1027,26 +1027,24 @@ export default function Landing() {
 
               <div className="flex flex-1 items-start justify-center pb-48 pt-14 text-center sm:pb-52 md:items-center md:pb-40 md:pt-0">
                 <div className="mx-auto max-w-5xl">
-                  <p className="mb-5 font-mono text-[10px] tracking-[0.34em] text-[#D6A84F] md:mb-7 md:text-xs">
-                    WORLD MARKETS · ONE PLATFORM
-                  </p>
                   <h1
-                    className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl lg:text-[72px]"
+                    className="text-balance text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl md:text-[58px]"
                     data-testid="text-hero-title"
                   >
-                    세계의 움직임을 읽고,
-                    <span className="mt-2 block bg-gradient-to-r from-[#F6E5B5] via-[#D6A84F] to-[#F0CA76] bg-clip-text text-transparent">
-                      기회를 먼저 만나세요
+                    MultiBank{" "}
+                    <span className="bg-gradient-to-r from-[#377DFF] via-[#1F65FF] to-[#2DD2DC] bg-clip-text text-transparent">
+                      Global Markets
                     </span>
+                    {" "}Trading
                   </h1>
-                  <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/68 md:mt-8 md:text-lg md:leading-8">
-                    글로벌 주요 지수와 원자재 시장을 하나의 화면에서 확인하고
-                    <span className="hidden sm:inline"><br /></span> 빠르고 명확한 거래를 시작하세요.
+                  <p className="mx-auto mt-6 max-w-2xl text-sm font-semibold leading-6 text-white md:mt-7 md:text-lg md:leading-7">
+                    Trade with the World's Largest and Most Regulated
+                    <br />Financial Derivatives Institution
                   </p>
 
-                  <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-10">
+                  <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-[70px]">
                     <Button
-                      className="h-13 min-w-48 rounded-sm border border-[#D6A84F] bg-[#D6A84F] px-8 font-semibold text-[#071525] shadow-[0_14px_45px_rgba(214,168,79,.2)] transition-all hover:-translate-y-0.5 hover:bg-[#E4BB6A]"
+                      className="h-[50px] min-w-[245px] rounded-none border border-[#4D9AFF] bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] px-8 text-sm font-semibold text-white shadow-[0_9px_28px_rgba(46,128,255,.2)] transition-all hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_34px_rgba(46,128,255,.34)]"
                       data-testid="button-trade"
                       onClick={handleTradeClick}
                     >
@@ -1054,7 +1052,7 @@ export default function Landing() {
                     </Button>
                     <Button
                       variant="ghost"
-                      className="h-13 min-w-48 rounded-sm border border-white/35 bg-[#071525]/35 px-8 font-medium text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 hover:text-white"
+                      className="h-[50px] min-w-[245px] rounded-none border border-[#3476C8] bg-[#05142B]/40 px-8 text-sm font-semibold text-[#DBEAFF] shadow-[inset_0_0_0_1px_rgba(60,119,212,.08)] backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-[#48C6DD] hover:bg-[#143C6E]/35 hover:text-white"
                       data-testid="button-register-hero"
                       onClick={() => setShowRegisterModal(true)}
                     >
