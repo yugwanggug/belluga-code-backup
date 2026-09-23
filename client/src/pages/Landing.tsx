@@ -998,58 +998,77 @@ export default function Landing() {
       </header>
 
         <main className="bg-[#03070D] pt-14 md:pt-16">
-          <section className="relative flex min-h-[calc(100vh-56px)] overflow-hidden px-5 py-8 md:min-h-[calc(100vh-64px)] md:px-10 md:py-12">
-            <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.045)_1px,transparent_1px)] [background-size:48px_48px]" />
-            <div className="pointer-events-none absolute inset-y-0 left-[7%] border-l border-[#D6A84F]/20" />
-            <div className="pointer-events-none absolute bottom-8 right-[7%] h-24 w-24 border-b border-r border-[#126BFF]/40 md:bottom-12 md:h-32 md:w-32" />
+          <section className="relative isolate flex min-h-[calc(100svh-56px)] overflow-hidden md:min-h-[calc(100svh-64px)]">
+            <img
+              src="/vora-global-skyline-hero.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-[center_68%]"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,7,13,.82)_0%,rgba(5,13,27,.56)_38%,rgba(3,7,13,.05)_68%,rgba(3,7,13,.52)_100%)]" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,rgba(18,107,255,.17),transparent_38%)]" />
+            <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#03070D]/90 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#03070D]/80 to-transparent" />
 
-            <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col">
-              <div className="flex items-center justify-center border-b border-white/15 pb-4 text-center font-mono text-[10px] tracking-[0.18em] text-white/45 md:text-xs">
-                <span><span className="text-[#D6A84F]">01</span> / VORA MARKETS · 실시간 시장 접근</span>
+            <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-6 pt-8 md:px-10 md:pb-8 md:pt-10">
+              <div className="flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[9px] tracking-[0.18em] text-white/55 md:text-[11px]">
+                <span>VORA MARKETS</span>
+                <span className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D6A84F] shadow-[0_0_12px_#D6A84F]" />
+                  GLOBAL MARKET ACCESS
+                </span>
               </div>
 
-              <div className="flex flex-1 items-center justify-center py-20 text-center md:py-24">
+              <div className="flex flex-1 items-start justify-center pb-48 pt-14 text-center sm:pb-52 md:items-center md:pb-40 md:pt-0">
                 <div className="mx-auto max-w-5xl">
-                  {/* Hero Logo */}
-                  <div className="flex justify-center mb-8 md:mb-12">
-                    <img
-                      src="/vora-logo.png"
-                      alt="VORA Markets"
-                      className="h-auto max-h-24 w-auto max-w-[85%] md:max-h-40 md:max-w-none lg:max-h-52 object-contain"
-                    />
-                  </div>
-                  <h1 className="whitespace-normal sm:whitespace-nowrap text-2xl font-semibold leading-snug tracking-[-0.02em] sm:text-3xl md:text-4xl lg:text-5xl mb-4 md:mb-6 bg-gradient-to-r from-white via-[#F0D080] to-[#D6A84F] bg-clip-text text-transparent" data-testid="text-hero-title">
-                    글로벌 시장을 한 곳에서 확인하세요
-                  </h1>
-                  <p className="font-mono text-sm tracking-[0.22em] text-[#D6A84F]/70 md:text-base lg:text-lg">
-                    GLOBAL MULTI-ASSET TRADING
+                  <p className="mb-5 font-mono text-[10px] tracking-[0.34em] text-[#D6A84F] md:mb-7 md:text-xs">
+                    WORLD MARKETS · ONE PLATFORM
                   </p>
-                  <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-6 border-t border-white/15 pt-6">
-                    <div className="flex shrink-0 justify-center gap-3">
-                      <Button
-                        className="h-11 rounded-none border border-[#D6A84F] bg-[#D6A84F] px-6 font-mono text-xs font-bold tracking-[0.12em] text-[#071525] hover:bg-[#e3bb69]"
-                        data-testid="button-trade"
-                        onClick={handleTradeClick}
-                      >
-                        거래하기
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        className="h-11 rounded-none border border-white/30 px-6 font-mono text-xs tracking-[0.12em] text-white hover:border-[#126BFF] hover:bg-[#126BFF]/10 hover:text-white"
-                        data-testid="button-register-hero"
-                        onClick={() => setShowRegisterModal(true)}
-                      >
-                        회원가입
-                      </Button>
-                    </div>
+                  <h1
+                    className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl lg:text-[72px]"
+                    data-testid="text-hero-title"
+                  >
+                    세계의 움직임을 읽고,
+                    <span className="mt-2 block bg-gradient-to-r from-[#F6E5B5] via-[#D6A84F] to-[#F0CA76] bg-clip-text text-transparent">
+                      기회를 먼저 만나세요
+                    </span>
+                  </h1>
+                  <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/68 md:mt-8 md:text-lg md:leading-8">
+                    글로벌 주요 지수와 원자재 시장을 하나의 화면에서 확인하고
+                    <span className="hidden sm:inline"><br /></span> 빠르고 명확한 거래를 시작하세요.
+                  </p>
+
+                  <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-10">
+                    <Button
+                      className="h-13 min-w-48 rounded-sm border border-[#D6A84F] bg-[#D6A84F] px-8 font-semibold text-[#071525] shadow-[0_14px_45px_rgba(214,168,79,.2)] transition-all hover:-translate-y-0.5 hover:bg-[#E4BB6A]"
+                      data-testid="button-trade"
+                      onClick={handleTradeClick}
+                    >
+                      지금 거래하기
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      className="h-13 min-w-48 rounded-sm border border-white/35 bg-[#071525]/35 px-8 font-medium text-white backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-white/60 hover:bg-white/10 hover:text-white"
+                      data-testid="button-register-hero"
+                      onClick={() => setShowRegisterModal(true)}
+                    >
+                      무료로 시작하기
+                    </Button>
                   </div>
                 </div>
               </div>
 
-              <div className="grid border-t border-white/15 pt-4 text-center font-mono text-[10px] tracking-[0.14em] text-white/40 sm:grid-cols-3">
-                <span><span className="text-[#D6A84F]">실시간</span> / 시장 데이터</span>
-                <span className="mt-2 sm:mt-0">거래종목 5개</span>
-                <span className="mt-2 sm:mt-0">120초 라운드</span>
+              <div className="grid overflow-hidden rounded-sm border border-white/15 bg-[#071525]/62 text-center backdrop-blur-md sm:grid-cols-3">
+                <div className="flex items-center justify-center gap-2 border-b border-white/10 px-4 py-3.5 sm:border-b-0 sm:border-r">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
+                  <span className="font-mono text-[10px] tracking-[0.13em] text-white/70">실시간 시장 데이터</span>
+                </div>
+                <div className="border-b border-white/10 px-4 py-3.5 font-mono text-[10px] tracking-[0.13em] text-white/70 sm:border-b-0 sm:border-r">
+                  글로벌 핵심 종목 5개
+                </div>
+                <div className="px-4 py-3.5 font-mono text-[10px] tracking-[0.13em] text-white/70">
+                  안전한 거래 환경
+                </div>
               </div>
             </div>
           </section>
