@@ -17,7 +17,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import { Shield, Zap, Headphones, TrendingUp, Lock, Award, X, ChevronDown, ChevronRight, Phone, Mail, MessageCircle, History, Wallet, Menu, Bell, FileText, Check, Calendar as CalendarIcon, RefreshCw, UserCog, ArrowDownCircle, ArrowUpCircle, Clock, CheckCircle, XCircle } from "lucide-react";
+import { Shield, Zap, Headphones, TrendingUp, Lock, Award, X, ChevronDown, ChevronLeft, ChevronRight, Phone, Mail, MessageCircle, History, Wallet, Menu, Bell, FileText, Check, Calendar as CalendarIcon, RefreshCw, UserCog, ArrowDownCircle, ArrowUpCircle, Clock, CheckCircle, XCircle } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useLogin, useRegister, useAuth, useLogout } from "@/hooks/use-auth";
 import { useUserWebSocket } from "@/hooks/use-user-websocket";
@@ -236,6 +236,7 @@ export default function Landing() {
   const [showMessagesModal, setShowMessagesModal] = useState(false);
   const [selectedMessage, setSelectedMessage] = useState<{id: number; title: string; content: string; isRead: boolean; createdAt: string} | null>(null);
   const [selectedAnnouncement, setSelectedAnnouncement] = useState<{id: number; title: string; content: string; isPinned: boolean; displayDate: string; createdAt: string} | null>(null);
+  const [announcementPage, setAnnouncementPage] = useState(0);
   const [inquiryTitle, setInquiryTitle] = useState("");
   const [inquiryContent, setInquiryContent] = useState("");
   const [inquirySubmitting, setInquirySubmitting] = useState(false);
@@ -1135,18 +1136,90 @@ export default function Landing() {
                 </div>)}
               </div>
             </section>
-            <section className="mt-28 grid gap-5 lg:grid-cols-[1fr_1.35fr]">
-              <div className="rounded-[1.75rem] border border-[#2E88FF]/30 bg-gradient-to-br from-[#102b4a] to-[#071525] p-7 md:p-9">
-                <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">05 / INSIGHT</p>
-                <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-white">공지사항 &amp;<br />투자정보</h2>
-                <p className="mt-4 text-sm leading-7 text-white/50">Multi Bank Group의 새로운 소식과 안내를 확인하세요.</p>
-                <Button onClick={() => setShowAnnouncementsModal(true)} className="mt-8 rounded-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] px-6 font-semibold text-white shadow-[0_10px_30px_rgba(46,136,255,.2)] hover:brightness-105">공지사항 보기</Button>
-              </div>
-              <div className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 md:p-9">
-                <div className="flex items-center justify-between"><div><p className="font-mono text-[10px] tracking-[0.2em] text-white/35">LATEST UPDATES</p><h3 className="mt-3 text-xl font-medium text-white">최근 안내</h3></div><button onClick={() => setShowAnnouncementsModal(true)} className="font-mono text-[10px] text-[#46D4D0] hover:text-white">VIEW ALL →</button></div>
-                <div className="mt-6 space-y-3">
-                  {announcements.length > 0 ? announcements.slice(0, 3).map((announcement) => <button key={announcement.id} onClick={() => { setSelectedAnnouncement(announcement); setShowAnnouncementsModal(true); }} className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[.03] px-4 py-3 text-left transition-colors hover:border-[#46D4D0]/40"><span className="line-clamp-1 text-sm text-white/80">{announcement.title}</span><ChevronRight className="ml-3 h-4 w-4 shrink-0 text-white/35" /></button>) : <p className="rounded-2xl border border-white/10 px-4 py-5 text-sm text-white/45">등록된 공지사항이 없습니다</p>}
+            <section className="mt-28 grid gap-5 lg:grid-cols-2">
+              <div className="flex min-h-[580px] flex-col rounded-[1.75rem] border border-white/10 bg-[linear-gradient(145deg,rgba(10,24,46,.98),rgba(5,15,31,.98))] p-6 shadow-[0_24px_70px_rgba(0,0,0,.2)] md:p-9">
+                <div className="text-center">
+                  <h2 className="bg-gradient-to-r from-[#397BFF] to-[#46D4D0] bg-clip-text text-3xl font-semibold tracking-[-0.03em] text-transparent">새로운 소식</h2>
+                  <p className="mt-2 text-sm font-semibold text-white/85">공지사항 &amp; 투자정보</p>
                 </div>
+                <p className="mt-7 text-sm leading-6 text-white/50">MultiBank Group의 주요 공지와 거래 관련 최신 안내를 확인하세요.</p>
+
+                {(() => {
+                  const fallbackNews = [
+                    { id: -1, title: "글로벌 지수 거래 서비스 안내", content: "NASDAQ 100, S&P 500 등 주요 지수의 3분·5분 거래를 만나보세요.", displayDate: "TRADING GUIDE" },
+                    { id: -2, title: "안전하고 투명한 거래 환경", content: "실시간 시세와 명확한 기준 가격을 바탕으로 거래 결과를 확인하세요.", displayDate: "SERVICE GUIDE" },
+                  ];
+                  const pageCount = Math.max(1, Math.ceil(announcements.length / 2));
+                  const safePage = announcementPage % pageCount;
+                  const newsItems = announcements.length > 0 ? announcements.slice(safePage * 2, safePage * 2 + 2) : fallbackNews;
+                  return (
+                    <>
+                      <div className="mt-7 grid flex-1 gap-3 sm:grid-cols-2">
+                        {newsItems.map((announcement) => (
+                          <button
+                            key={announcement.id}
+                            onClick={() => {
+                              if (announcement.id > 0) setSelectedAnnouncement(announcement as typeof selectedAnnouncement);
+                              setShowAnnouncementsModal(true);
+                            }}
+                            className="group flex min-h-[275px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#071525] text-left transition-all hover:-translate-y-1 hover:border-[#397BFF]/55"
+                          >
+                            <div className="relative flex h-28 items-end overflow-hidden bg-[radial-gradient(circle_at_20%_20%,rgba(70,212,208,.28),transparent_42%),linear-gradient(135deg,#102d55,#08162a)] p-5">
+                              <div className="absolute right-4 top-4 h-16 w-16 rounded-full border border-[#46D4D0]/20" />
+                              <div className="absolute right-8 top-8 h-8 w-8 rounded-full border border-[#397BFF]/35" />
+                              <p className="relative font-mono text-[9px] tracking-[0.15em] text-[#46D4D0]">{announcement.displayDate || "LATEST UPDATE"}</p>
+                            </div>
+                            <div className="flex flex-1 flex-col p-5">
+                              <h3 className="line-clamp-2 text-sm font-semibold leading-6 text-white">{announcement.title}</h3>
+                              <p className="mt-3 line-clamp-3 text-xs leading-5 text-white/42">{announcement.content}</p>
+                              <span className="mt-auto pt-5 text-xs font-medium text-[#4D9AFF] transition-colors group-hover:text-[#46D4D0]">자세히 보기 ↗</span>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                      <div className="mt-5 flex items-center justify-between">
+                        <div className="flex gap-1.5">
+                          {Array.from({ length: Math.min(pageCount, 6) }).map((_, index) => (
+                            <span key={index} className={`h-1 rounded-full ${index === safePage ? "w-5 bg-gradient-to-r from-[#397BFF] to-[#46D4D0]" : "w-1.5 bg-white/25"}`} />
+                          ))}
+                        </div>
+                        <div className="flex gap-2">
+                          <button aria-label="이전 공지" onClick={() => setAnnouncementPage((page) => (page - 1 + pageCount) % pageCount)} className="flex h-8 w-8 items-center justify-center rounded-full border border-[#397BFF]/55 text-[#5C9CFF] hover:border-[#46D4D0] hover:text-[#46D4D0]"><ChevronLeft className="h-4 w-4" /></button>
+                          <button aria-label="다음 공지" onClick={() => setAnnouncementPage((page) => (page + 1) % pageCount)} className="flex h-8 w-8 items-center justify-center rounded-full border border-[#397BFF]/55 text-[#5C9CFF] hover:border-[#46D4D0] hover:text-[#46D4D0]"><ChevronRight className="h-4 w-4" /></button>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+
+                <Button variant="ghost" onClick={() => setShowAnnouncementsModal(true)} className="mt-6 h-11 w-fit rounded-full border border-[#397BFF]/60 px-5 text-sm text-[#5C9CFF] hover:border-[#46D4D0] hover:bg-[#46D4D0]/10 hover:text-[#46D4D0]">전체 공지 보기<ChevronRight className="ml-2 h-4 w-4" /></Button>
+              </div>
+
+              <div className="flex min-h-[580px] flex-col rounded-[1.75rem] border border-white/10 bg-[linear-gradient(145deg,rgba(10,24,46,.98),rgba(5,15,31,.98))] p-6 shadow-[0_24px_70px_rgba(0,0,0,.2)] md:p-9">
+                <div className="text-center">
+                  <h2 className="bg-gradient-to-r from-[#397BFF] to-[#46D4D0] bg-clip-text text-3xl font-semibold tracking-[-0.03em] text-transparent">거래 환경</h2>
+                  <p className="mt-2 text-sm font-semibold text-white/85">빠르고 투명한 글로벌 지수 거래</p>
+                </div>
+                <p className="mt-7 text-sm leading-6 text-white/50">6개 글로벌 핵심 지수의 실시간 흐름을 확인하고 원하는 시간에 거래하세요.</p>
+                <div className="mt-8 space-y-4">
+                  {[
+                    { icon: TrendingUp, color: "#46D4D0", title: "실시간 글로벌 시세", description: "NASDAQ 100, S&P 500 등 주요 시장의 움직임을 실시간으로 제공합니다." },
+                    { icon: Award, color: "#397BFF", title: "투명한 거래 정산", description: "명확한 기준 가격과 거래 결과를 빠르고 투명하게 확인할 수 있습니다." },
+                    { icon: Shield, color: "#8B7CFF", title: "안전한 자산 관리", description: "안정적인 시스템과 보안 환경으로 회원님의 거래와 자산을 보호합니다." },
+                  ].map((item) => (
+                    <div key={item.title} className="relative flex min-h-[104px] items-center overflow-hidden rounded-2xl border border-white/10 bg-[#071525]/90 px-5 py-4 pl-7">
+                      <span className="absolute inset-y-0 left-0 w-1" style={{ backgroundColor: item.color }} />
+                      <div className="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[.04]">
+                        <item.icon className="h-5 w-5" style={{ color: item.color }} />
+                      </div>
+                      <div>
+                        <h3 className="text-sm font-semibold text-[#5C9CFF]">{item.title}</h3>
+                        <p className="mt-1.5 text-xs leading-5 text-white/42">{item.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button variant="ghost" onClick={handleTradeClick} className="mt-auto h-11 w-fit rounded-full border border-[#397BFF]/60 px-5 text-sm text-[#5C9CFF] hover:border-[#46D4D0] hover:bg-[#46D4D0]/10 hover:text-[#46D4D0]">거래 시작<ChevronRight className="ml-2 h-4 w-4" /></Button>
               </div>
             </section>
           </div>
