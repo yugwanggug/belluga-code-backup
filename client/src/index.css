@@ -248,6 +248,11 @@
   100% { transform: translateX(-50%); }
 }
 
+@keyframes market-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-50% - 0.5rem)); }
+}
+
 @keyframes ticker {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }

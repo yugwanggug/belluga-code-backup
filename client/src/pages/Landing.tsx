@@ -248,7 +248,6 @@ export default function Landing() {
   const [, setLocation] = useLocation();
   const marketData = useLandingMarketData('/api/market/prices', TRADING_MARKETS);
   const overviewData = useLandingMarketData('/api/market/overview', MARKET_OVERVIEW_MARKETS);
-  const [marketCategory, setMarketCategory] = useState<"all" | "index" | "commodity">("all");
 
   // 입금신청 "보내시는 분" 자동 세팅
   // IP 차단 여부 확인 (페이지 최초 로드 시)
@@ -1063,92 +1062,65 @@ export default function Landing() {
             </div>
           </section>
 
-        <section id="market-overview" className="relative overflow-hidden px-4 pb-20 pt-8 md:px-6 md:pb-28 md:pt-12">
-          <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(46,136,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(46,136,255,.08)_1px,transparent_1px)] [background-size:88px_88px]" />
-          <div className="relative mx-auto max-w-7xl">
-            <div className="mb-7 flex items-center justify-between gap-4 overflow-x-auto pb-1">
-              <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#071525]/90 p-1.5">
-                {(["all", "index"] as const).map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => setMarketCategory(category)}
-                    className={`rounded-full px-5 py-2.5 font-mono text-[10px] tracking-[0.12em] transition-colors ${marketCategory === category ? "bg-gradient-to-r from-[#397BFF] to-[#46D4D0] text-white" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
-                  >
-                    {category === "all" ? "전체 시장" : "지수"}
-                  </button>
-                ))}
-              </div>
-              <p className="hidden shrink-0 font-mono text-[10px] tracking-[0.14em] text-white/40 md:block">LIVE INDICATIVE PRICES · KRW</p>
+        <section id="market-overview" className="relative overflow-hidden bg-[#03070D] pb-24 pt-20 md:pb-32 md:pt-28">
+          <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(46,136,255,.07)_1px,transparent_1px),linear-gradient(90deg,rgba(46,136,255,.07)_1px,transparent_1px)] [background-size:88px_88px]" />
+          <div className="relative">
+            <div className="mx-auto max-w-3xl px-5 text-center">
+              <h2 className="flex justify-center">
+                <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-14 w-auto object-contain sm:h-16 md:h-20" />
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-sm font-medium leading-7 text-white/65 md:text-base">
+                세계 주요 지수의 실시간 흐름을 하나의 플랫폼에서 확인하고,
+                <br className="hidden sm:block" /> 원하는 시장의 3분·5분 거래를 시작하세요.
+              </p>
             </div>
 
-            {(() => {
-              const visibleMarkets = overviewData.filter((item) => marketCategory === "all" || marketCategory === "index");
-              const lead = visibleMarkets[0] || overviewData[0];
-              const leadPositive = lead.changePercent >= 0;
-              return (
-                <>
-                  <div className="grid min-h-[430px] overflow-hidden rounded-[28px] border border-white/15 bg-[#071525]/90 shadow-[0_24px_80px_rgba(0,0,0,.22)] lg:grid-cols-[.88fr_1.12fr]">
-                    <div className="flex flex-col justify-between border-b border-white/15 p-6 md:p-10 lg:border-b-0 lg:border-r">
-                      <div>
-                        <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">02 / MARKETS</p>
-                        <h2 className="mt-6 max-w-md text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-6xl">시장의 흐름을<br /><span className="bg-gradient-to-r from-[#377DFF] to-[#46D4D0] bg-clip-text text-transparent">한눈에 읽다</span></h2>
-                        <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">글로벌 주요 지수의 현재 움직임을 한 화면에서 확인하세요.</p>
-                      </div>
-                      <div className="mt-10 grid max-w-sm grid-cols-2 gap-3">
-                        <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">SELECTED MARKET</p><p className="mt-2 font-mono text-lg text-white">{lead.symbol}</p></div>
-                        <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">CHANGE</p><p className={`mt-2 font-mono text-lg ${leadPositive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{leadPositive ? "+" : ""}{lead.changePercent.toFixed(2)}%</p></div>
-                      </div>
-                    </div>
-                    <div className="relative min-h-[330px] overflow-hidden bg-[#091a30] p-5 md:p-9">
-                      <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px)] [background-size:46px_46px]" />
-                      <div className="relative flex items-start justify-between">
-                        <div><p className="font-mono text-[10px] tracking-[0.18em] text-white/40">MARKET TERMINAL / LIVE</p><h3 className="mt-3 text-2xl font-medium text-white">{lead.name}</h3></div>
-                        <span className={`rounded-full border px-3 py-1 font-mono text-[10px] ${leadPositive ? "border-[#46D4D0]/50 text-[#46D4D0]" : "border-[#126BFF]/50 text-[#126BFF]"}`}>{leadPositive ? "UP" : "DOWN"}</span>
-                      </div>
-                      <svg viewBox="0 0 120 50" preserveAspectRatio="none" className="relative mt-12 h-36 w-full">
-                        <defs><linearGradient id="leadChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={leadPositive ? "#46D4D0" : "#126BFF"} stopOpacity=".4" /><stop offset="100%" stopColor={leadPositive ? "#46D4D0" : "#126BFF"} stopOpacity="0" /></linearGradient></defs>
-                        <path d={`${generateSparklinePath(lead.priceHistory)} L120,50 L0,50 Z`} fill="url(#leadChartFill)" />
-                        <path d={generateSparklinePath(lead.priceHistory)} fill="none" stroke={leadPositive ? "#46D4D0" : "#126BFF"} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-                      </svg>
-                      <div className="relative flex items-end justify-between border-t border-white/15 pt-5">
-                        <div><p className="font-mono text-3xl text-white">{lead.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p className="mt-1 font-mono text-[10px] text-white/40">INDICATIVE PRICE · KRW</p></div>
-                        <Button variant="ghost" className="h-10 rounded-full border border-[#3476C8] bg-[#05142B]/30 px-5 font-mono text-[10px] text-[#DBEAFF] hover:border-[#48C6DD] hover:bg-[#143C6E]/35 hover:text-white" onClick={handleTradeClick}>거래 시작</Button>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
-                    {visibleMarkets.map((item) => {
-                      const positive = item.changePercent >= 0;
-                      return <button key={item.symbol} onClick={handleTradeClick} className="group min-w-[190px] snap-start rounded-2xl border border-white/15 bg-[#071525] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#46D4D0]/70 md:min-w-[210px]">
-                        <div className="flex items-center justify-between"><span className="font-mono text-xs text-white">{item.symbol}</span><span className={`font-mono text-[10px] ${positive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
-                        <p className="mt-3 font-mono text-lg text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                        <p className="mt-1 text-[11px] text-white/40">{item.name}</p>
-                      </button>;
-                    })}
-                  </div>
-                </>
-              );
-            })()}
-
-            <section className="mt-28 text-center">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">03 / MULTI BANK GROUP</p>
-              <h2 className="mt-5 flex justify-center">
-                <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-16 w-auto object-contain md:h-24" />
-              </h2>
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55">글로벌 시장의 중심,<br className="sm:hidden" /> Multi Bank Group에서 투자하세요</p>
-              <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-white/35">NASDAQ 100 · S&amp;P 500 · 글로벌 지수 3분·5분 거래</p>
-              <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-4 text-left">
-                {overviewData.filter((item) => ["NASDAQ100", "SP500", "HANGSENG", "KOSPI", "DAX", "NIKKEI225"].includes(item.symbol)).map((item) => {
+            <div className="group/marquee relative mt-14 overflow-hidden">
+              <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#03070D] to-transparent md:w-32" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#03070D] to-transparent md:w-32" />
+              <div className="flex w-max animate-[market-marquee_34s_linear_infinite] gap-4 group-hover/marquee:[animation-play-state:paused]">
+                {[...overviewData, ...overviewData].map((item, index) => {
                   const positive = item.changePercent >= 0;
-                  return <article key={item.symbol} className="min-w-[270px] snap-start rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-6 transition-transform hover:-translate-y-1">
-                    <div className="flex items-center justify-between"><p className="font-mono text-xs text-white/50">{item.symbol}</p><span className={`font-mono text-[10px] ${positive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
-                    <p className="mt-8 font-mono text-2xl text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
-                    <p className="mt-2 text-xs text-white/45">{item.name}</p>
-                    <Button variant="ghost" className="mt-7 h-9 rounded-full border border-white/20 px-4 font-mono text-[10px] text-white hover:border-[#46D4D0] hover:text-[#46D4D0]" onClick={handleTradeClick}>거래하기</Button>
-                  </article>;
+                  return (
+                    <article
+                      key={`${item.symbol}-${index}`}
+                      className="flex min-h-[300px] w-[285px] shrink-0 flex-col justify-between rounded-[1.35rem] border border-white/10 bg-[linear-gradient(145deg,rgba(12,30,58,.98),rgba(6,18,38,.98))] p-6 text-left shadow-[0_22px_60px_rgba(0,0,0,.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#46D4D0]/45 sm:w-[310px] md:min-h-[320px] md:w-[340px] md:p-7"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <p className="font-mono text-[10px] tracking-[0.14em] text-white/38">GLOBAL INDEX</p>
+                            <h3 className="mt-4 text-2xl font-semibold tracking-[-0.03em] text-white">{item.name}</h3>
+                            <p className="mt-1 font-mono text-xs text-white/40">{item.symbol}</p>
+                          </div>
+                          <span className={`rounded-full border px-3 py-1 font-mono text-[10px] ${positive ? "border-[#46D4D0]/35 bg-[#46D4D0]/10 text-[#46D4D0]" : "border-[#126BFF]/35 bg-[#126BFF]/10 text-[#5C9CFF]"}`}>
+                            {positive ? "+" : ""}{item.changePercent.toFixed(2)}%
+                          </span>
+                        </div>
+                        <p className="mt-10 font-mono text-3xl tracking-[-0.03em] text-white">
+                          {item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        </p>
+                        <p className="mt-2 text-xs leading-5 text-white/42">실시간 시장 흐름을 확인하고 원하는 거래 시간을 선택하세요.</p>
+                      </div>
+                      <Button
+                        onClick={handleTradeClick}
+                        className="mt-8 h-11 w-fit rounded-none border border-[#4D9AFF] bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] px-6 text-xs font-semibold text-white shadow-[0_9px_28px_rgba(46,128,255,.18)] hover:brightness-110"
+                      >
+                        거래 시작
+                        <ChevronRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </article>
+                  );
                 })}
               </div>
-            </section>
+            </div>
+
+            <div className="mx-auto mt-8 flex max-w-7xl items-center justify-between px-5 font-mono text-[9px] tracking-[0.14em] text-white/30 md:px-6">
+              <span>LIVE INDICATIVE PRICES · KRW</span>
+              <span className="hidden sm:block">HOVER TO PAUSE · SELECT TO TRADE</span>
+            </div>
+
+            <div className="relative mx-auto max-w-7xl px-4 md:px-6">
             <section className="mt-28">
               <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">04 / WHY MULTI BANK GROUP</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 Multi Bank Group인가?</h2></div>
               <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -1177,6 +1149,7 @@ export default function Landing() {
                 </div>
               </div>
             </section>
+          </div>
           </div>
         </section>
         <footer className="border-t border-white/10 bg-[#050e1c] px-4 pb-8 pt-14 md:px-6">
