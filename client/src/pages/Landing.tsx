@@ -1000,10 +1000,10 @@ export default function Landing() {
         <main className="bg-[#03070D] pt-14 md:pt-16">
           <section className="relative isolate flex min-h-[calc(100svh-56px)] overflow-hidden md:min-h-[calc(100svh-64px)]">
             <img
-              src="/vora-global-skyline-hero.jpg"
+              src="/multibank-hero-original.webp"
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-[center_68%]"
+              className="absolute inset-0 h-full w-full scale-[1.01] object-cover object-center"
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,7,13,.82)_0%,rgba(5,13,27,.56)_38%,rgba(3,7,13,.05)_68%,rgba(3,7,13,.52)_100%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,rgba(18,107,255,.17),transparent_38%)]" />
