@@ -34,14 +34,14 @@ export function Navbar() {
     <header className="flex h-14 lg:h-16 items-center border-b border-border bg-card px-2 sm:px-3 lg:px-6 overflow-hidden">
       <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-6 flex-1 min-w-0">
         <Link href="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
-          <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-5 w-auto object-contain sm:h-6" />
+          <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-8 w-auto max-w-[190px] object-contain sm:h-9 lg:h-10" />
         </Link>
         
       </div>
 
       {/* Desktop: Page navigation links */}
       {user && (
-        <nav className="hidden lg:flex items-center gap-2 border-l border-border pl-4 ml-2 shrink-0">
+        <nav className="hidden lg:flex shrink-0 items-center gap-1 rounded-lg border border-[#2E88FF]/15 bg-[#071525]/80 p-1 ml-2">
           {[
             { label: '거래내역', tab: 'history' },
             { label: '입금신청', tab: 'deposit' },
@@ -53,7 +53,7 @@ export function Navbar() {
             <button
               key={tab}
               onClick={() => goTo(tab)}
-              className="text-muted-foreground hover:text-amber-500 transition-colors text-xs font-medium px-3 py-1 rounded hover:bg-muted/30 whitespace-nowrap"
+              className="whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-[#9AAEC5] transition-all duration-200 hover:bg-[#2E88FF]/12 hover:text-[#D9E9FF]"
             >
               {label}
             </button>
@@ -85,7 +85,7 @@ export function Navbar() {
                 <button
                   key={tab}
                   onClick={() => { goTo(tab); setMobileMenuOpen(false); }}
-                  className="text-left text-sm font-medium text-muted-foreground hover:text-amber-500 px-3 py-2.5 rounded-md hover:bg-muted/30 transition-colors"
+                  className="rounded-md px-3 py-2.5 text-left text-sm font-medium text-[#9AAEC5] transition-all hover:bg-[#2E88FF]/12 hover:text-[#D9E9FF]"
                 >
                   {label}
                 </button>
