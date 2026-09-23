@@ -1163,8 +1163,25 @@ export default function Landing() {
                     className="group relative flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(14,30,65,.96),rgba(7,17,39,.98))] p-6 shadow-[0_20px_55px_rgba(0,0,0,.2)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
                     data-testid={`card-feature-${index}`}
                   >
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#2E88FF]/10">
-                      <feature.icon className="h-6 w-6 text-[#46D4D0]" />
+                    <div className={`flex h-12 w-12 items-center justify-center ${index < 4 ? "" : "rounded-xl border border-white/10 bg-[#2E88FF]/10"}`}>
+                      {index < 4 ? (
+                        <img
+                          src={
+                            index === 0
+                              ? "/realtime-wifi-icon.png"
+                              : index === 1
+                                ? "/quick-trade-check-icon.png"
+                                : index === 2
+                                  ? "/settlement-dollar-icon.png"
+                                  : "/asset-security-locker-icon.png"
+                          }
+                          alt=""
+                          aria-hidden="true"
+                          className="h-12 w-12 object-contain"
+                        />
+                      ) : (
+                        <feature.icon className="h-6 w-6 text-[#46D4D0]" />
+                      )}
                     </div>
                     <h3 className="mt-6 text-center text-xl font-semibold leading-7 text-[#5C9CFF]">{feature.title}</h3>
                     <p className="mt-3 text-center text-xs leading-5 text-white/58">{feature.description}</p>
@@ -1681,8 +1698,8 @@ export default function Landing() {
               </button>
               
               <div className="text-center mb-6">
-                <div className="mx-auto mb-4 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-5 py-3">
-                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-7 w-auto object-contain" />
+                <div className="mx-auto mb-4 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-7 py-4">
+                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-11 w-auto max-w-[240px] object-contain sm:h-12" />
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900 mb-1">로그인</h2>
                 <p className="text-gray-500 text-sm">계정에 접속하여 거래를 시작하세요</p>
@@ -1767,8 +1784,8 @@ export default function Landing() {
               </button>
               
               <div className="text-center mb-4">
-                <div className="mx-auto mb-3 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-5 py-3">
-                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-7 w-auto object-contain" />
+                <div className="mx-auto mb-3 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-7 py-4">
+                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-11 w-auto max-w-[240px] object-contain sm:h-12" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900 mb-1">회원가입</h2>
                 <p className="text-gray-500 text-sm">지금 가입하고 거래를 시작하세요</p>

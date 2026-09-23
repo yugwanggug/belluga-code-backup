@@ -173,12 +173,12 @@ function PriceChartComponent({ symbol, data, duration = 60 }: PriceChartProps) {
     });
 
     const series = (chart as any).addSeries(CandlestickSeries, {
-      upColor: '#46D4D0',
-      downColor: '#126BFF',
-      borderUpColor: '#46D4D0',
-      borderDownColor: '#126BFF',
-      wickUpColor: '#46D4D0',
-      wickDownColor: '#126BFF',
+      upColor: '#FF4D5F',
+      downColor: '#397BFF',
+      borderUpColor: '#FF4D5F',
+      borderDownColor: '#397BFF',
+      wickUpColor: '#FF4D5F',
+      wickDownColor: '#397BFF',
       priceFormat: {
         type: 'price',
         precision: getDecimalPlaces(symbol),
@@ -420,10 +420,10 @@ function PriceChartComponent({ symbol, data, duration = 60 }: PriceChartProps) {
           <span className={`font-bold text-sm sm:text-lg truncate ${headerText}`}>{displayInfo?.name || symbol}</span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap justify-end min-w-0">
-          <span className={`text-base sm:text-xl font-bold ${isUp ? 'text-[#46D4D0]' : 'text-[#126BFF]'}`}>
+          <span className={`text-base sm:text-xl font-bold ${isUp ? 'text-[#FF4D5F]' : 'text-[#5C9CFF]'}`}>
             {data.price.toFixed(decimals)}
           </span>
-          <span className={`text-xs sm:text-sm ${isUp ? 'text-[#46D4D0]' : 'text-[#126BFF]'}`}>
+          <span className={`text-xs sm:text-sm ${isUp ? 'text-[#FF6B7A]' : 'text-[#7DAAFF]'}`}>
             {isUp ? '+' : ''}{data.change.toFixed(decimals)} ({isUp ? '+' : ''}{data.changePercent.toFixed(2)}%)
           </span>
           <span className="shrink-0 rounded bg-gradient-to-r from-[#397BFF] to-[#46D4D0] px-2 py-0.5 text-xs font-semibold text-white">

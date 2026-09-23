@@ -689,24 +689,24 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
       </div>
 
       <div className="p-3 lg:p-4 space-y-3 lg:space-y-3 lg:flex-1 lg:overflow-y-auto lg:flex lg:flex-col">
-        <div className="bg-primary/10 rounded-lg p-2 lg:p-3 border border-primary/20">
+        <div className="rounded-lg border border-[#2E88FF]/25 bg-[#0B1C31] p-2 shadow-[inset_0_1px_0_rgba(255,255,255,.025)] lg:p-3">
           <div className="flex items-center justify-between mb-2">
             <span className="font-semibold text-foreground text-sm lg:text-base">{game.label}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 mt-2">
-            <div className="flex items-center justify-center bg-yellow-500/20 rounded py-2 px-2 overflow-hidden">
-              <span className="text-xs font-bold text-yellow-500 truncate">
+            <div className="flex items-center justify-center overflow-hidden rounded border border-[#FFBF47]/15 bg-[#FFBF47]/10 px-2 py-2">
+              <span className="truncate text-xs font-bold text-[#FFD36A]">
                 #{currentRound}회차 {new Date().getHours().toString().padStart(2, '0')}:{new Date().getMinutes().toString().padStart(2, '0')}
               </span>
             </div>
             <div className={cn(
               "flex items-center justify-center gap-2 rounded py-2 px-2",
-              isBettingLocked ? "animate-pulse bg-[#46D4D0]/20" : "bg-[#126BFF]/20"
+              isBettingLocked ? "animate-pulse bg-[#46D4D0]/15" : "border border-[#397BFF]/15 bg-[#397BFF]/10"
             )}>
-              <Timer className={cn("w-3.5 h-3.5", isBettingLocked ? "text-[#46D4D0]" : "text-[#126BFF]")} />
+              <Timer className={cn("w-3.5 h-3.5", isBettingLocked ? "text-[#46D4D0]" : "text-[#5C9CFF]")} />
               <span className={cn(
                 "text-lg font-bold font-mono",
-                isBettingLocked ? "text-[#46D4D0]" : "text-[#126BFF]"
+                isBettingLocked ? "text-[#46D4D0]" : "text-[#8DB8FF]"
               )}>
                 {formatTime(timeRemaining)}
               </span>
@@ -800,7 +800,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
                     "h-11 lg:h-14 text-sm lg:text-base font-bold text-white flex items-center justify-center gap-1.5 flex-1",
                     isBettingLocked 
                       ? "bg-gray-500 hover:bg-gray-500 cursor-not-allowed opacity-50" 
-                      : "bg-up hover:bg-up/90"
+                      : "bg-[#FF4D5F] hover:bg-[#E63E50] shadow-[0_8px_22px_rgba(255,77,95,.18)]"
                   )}
                   data-testid="button-long"
                 >
@@ -814,7 +814,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
                     "h-11 lg:h-14 text-sm lg:text-base font-bold text-white flex items-center justify-center gap-1.5 flex-1",
                     isBettingLocked 
                       ? "bg-gray-500 hover:bg-gray-500 cursor-not-allowed opacity-50" 
-                      : "bg-down hover:bg-down/90"
+                      : "bg-[#397BFF] hover:bg-[#286DE0] shadow-[0_8px_22px_rgba(57,123,255,.18)]"
                   )}
                   data-testid="button-short"
                 >

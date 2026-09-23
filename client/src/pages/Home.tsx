@@ -243,8 +243,8 @@ function HomeInner() {
   };
 
   return (
-    <div className="dark flex h-screen flex-col bg-background text-foreground font-sans lg:overflow-hidden">
-      <Navbar onSelectGame={setSelectedGameId} selectedGameId={selectedGameId} />
+    <div className="trade-shell dark flex h-screen flex-col bg-background text-foreground font-sans lg:overflow-hidden">
+      <Navbar />
       <Ticker data={marketData} />
       
       <main className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden">

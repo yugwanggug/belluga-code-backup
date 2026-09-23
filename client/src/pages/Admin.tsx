@@ -368,7 +368,7 @@ function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1C0F07] via-[#120906] to-[#0A0503] flex items-center justify-center p-6">
+    <div className="admin-login-shell min-h-screen bg-gradient-to-br from-[#1C0F07] via-[#120906] to-[#0A0503] flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <LearnInvestLogo variant="full" size={52} className="mx-auto mb-4 object-contain" />
@@ -3190,7 +3190,7 @@ export default function Admin() {
 
   return (
     <AdminErrorBoundary>
-    <div className="min-h-screen bg-background flex flex-col lg:flex-row">
+    <div className="admin-shell min-h-screen bg-background flex flex-col lg:flex-row">
       {/* Mobile Header */}
       <div className="lg:hidden flex items-center justify-between p-3 bg-card border-b border-border sticky top-0 z-50">
         <div className="flex items-center gap-2">

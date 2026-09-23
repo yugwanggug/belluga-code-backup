@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -69,8 +70,8 @@
     --input: 212 52% 20%;
     --ring: 178 63% 55%;
 
-    --up: 178 63% 55%;
-    --down: 217 100% 54%;
+    --up: 354 100% 65%;
+    --down: 217 100% 61%;
 
     --radius: 0.375rem;
   }
@@ -105,8 +106,8 @@
     --input: 212 52% 20%;
     --ring: 178 63% 55%;
 
-    --up: 178 63% 55%;
-    --down: 217 100% 54%;
+    --up: 354 100% 65%;
+    --down: 217 100% 61%;
   }
 
   * {
@@ -293,4 +294,170 @@
 }
 .settlement-flash {
   animation: settlementFlashAnim 2.5s ease-in-out forwards;
+}
+
+/* MultiBank Group application language: dense navy surfaces, electric blue controls,
+   and restrained cyan signal colors. Scoped to trading/admin shells so the landing
+   page and its legacy dialogs retain their own composition. */
+.trade-shell,
+.admin-shell,
+.admin-login-shell {
+  --mb-deep: #030a15;
+  --mb-panel: #071525;
+  --mb-panel-raised: #0b1c31;
+  --mb-line: rgba(125, 180, 230, .16);
+  --mb-line-strong: rgba(85, 165, 235, .32);
+  --mb-blue: #2e88ff;
+  --mb-cyan: #46d4d0;
+  --mb-ink: #f4f8ff;
+  --mb-muted: #8095ae;
+}
+
+.trade-shell {
+  background:
+    radial-gradient(circle at 52% -20%, rgba(46, 136, 255, .13), transparent 34rem),
+    var(--mb-deep) !important;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: -.01em;
+}
+
+.trade-shell header,
+.trade-shell nav {
+  border-color: var(--mb-line) !important;
+  background: rgba(3, 10, 21, .94) !important;
+}
+
+.trade-shell [class*="border-border"],
+.admin-shell [class*="border-border"],
+.admin-login-shell [class*="border-border"] {
+  border-color: var(--mb-line) !important;
+}
+
+.trade-shell [class~="bg-card"],
+.trade-shell [class~="bg-muted"],
+.admin-shell [class~="bg-card"],
+.admin-shell [class~="bg-muted"] {
+  background-color: var(--mb-panel) !important;
+}
+
+.trade-shell [class~="bg-background"],
+.admin-shell [class~="bg-background"] {
+  background-color: var(--mb-deep) !important;
+}
+
+.trade-shell [class~="bg-primary"],
+.admin-shell [class~="bg-primary"],
+.admin-login-shell [class~="bg-primary"] {
+  background-color: var(--mb-blue) !important;
+}
+
+.trade-shell [class~="text-primary"],
+.admin-shell [class~="text-primary"] {
+  color: var(--mb-cyan) !important;
+}
+
+.trade-shell [class*="hover\\:bg-primary"]:hover,
+.admin-shell [class*="hover\\:bg-primary"]:hover {
+  background-color: #176fdc !important;
+}
+
+.trade-shell [class*="font-mono"],
+.admin-shell [class*="font-mono"],
+.admin-login-shell [class*="font-mono"] {
+  font-family: 'Space Mono', monospace !important;
+}
+
+.trade-shell input,
+.trade-shell textarea,
+.trade-shell select,
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select,
+.admin-login-shell input {
+  background-color: rgba(4, 15, 29, .9) !important;
+  border-color: var(--mb-line-strong) !important;
+  color: var(--mb-ink) !important;
+}
+
+.trade-shell input:focus,
+.trade-shell textarea:focus,
+.admin-shell input:focus,
+.admin-shell textarea:focus,
+.admin-login-shell input:focus {
+  border-color: var(--mb-cyan) !important;
+  box-shadow: 0 0 0 2px rgba(70, 212, 208, .13) !important;
+}
+
+.trade-shell [class*="rounded-xl"],
+.trade-shell [class*="rounded-2xl"],
+.admin-shell [class*="rounded-xl"],
+.admin-shell [class*="rounded-2xl"] {
+  border-radius: 6px !important;
+}
+
+.trade-shell [class*="shadow-lg"],
+.trade-shell [class*="shadow-xl"],
+.trade-shell [class*="shadow-2xl"],
+.admin-shell [class*="shadow-lg"],
+.admin-shell [class*="shadow-xl"],
+.admin-shell [class*="shadow-2xl"] {
+  box-shadow: 0 16px 34px rgba(0, 0, 0, .22) !important;
+}
+
+.admin-shell {
+  background:
+    linear-gradient(90deg, rgba(46, 136, 255, .035), transparent 30%),
+    var(--mb-deep) !important;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.admin-shell aside,
+.admin-shell > div[class*="w-56"],
+.admin-shell > div[class*="w-64"] {
+  background: #061321 !important;
+  border-color: var(--mb-line) !important;
+}
+
+.admin-shell table {
+  font-size: .79rem;
+}
+
+.admin-shell th {
+  background: rgba(46, 136, 255, .08) !important;
+  color: #9db4cb !important;
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.admin-shell tr {
+  border-color: var(--mb-line) !important;
+}
+
+.admin-shell tr:hover td {
+  background: rgba(46, 136, 255, .045);
+}
+
+.admin-login-shell {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(46, 136, 255, .22), transparent 30rem),
+    #030a15 !important;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.admin-login-shell > div > div:nth-child(2) {
+  background: rgba(7, 21, 37, .92) !important;
+  border-color: var(--mb-line-strong) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, .42) !important;
+}
+
+@media (max-width: 1023px) {
+  .trade-shell {
+    min-height: 100dvh;
+    height: auto;
+  }
+  .admin-shell {
+    min-height: 100dvh;
+  }
 }

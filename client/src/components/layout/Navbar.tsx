@@ -1,8 +1,7 @@
 import { Link, useLocation } from "wouter";
-import { Menu, LogOut, Shield, ChevronDown, Wallet, User } from "lucide-react";
+import { Menu, LogOut, Shield, Wallet, User } from "lucide-react";
 import { useAuth, useLogout } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,18 +9,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { TRADING_GAMES } from "@/lib/tradingGames";
-import { SymbolIcon } from "@/components/SymbolIcon";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 import { useUserBalance } from "@/hooks/use-bets";
 
-interface NavbarProps {
-  onSelectGame?: (gameId: string) => void;
-  selectedGameId?: string;
-}
-
-export function Navbar({ onSelectGame, selectedGameId }: NavbarProps) {
+export function Navbar() {
   const { data: user } = useAuth();
   const logout = useLogout();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,7 +24,6 @@ export function Navbar({ onSelectGame, selectedGameId }: NavbarProps) {
     setLocation(`/?tab=${tab}`);
   };
   
-  const selectedGame = TRADING_GAMES.find(g => g.id === selectedGameId);
   const displayBalance = balanceData?.balance != null
     ? Math.floor(parseFloat(balanceData.balance))
     : user?.balance != null
@@ -46,49 +37,6 @@ export function Navbar({ onSelectGame, selectedGameId }: NavbarProps) {
           <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-5 w-auto object-contain sm:h-6" />
         </Link>
         
-        {/* Mobile: Current game dropdown */}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" size="sm" className="lg:hidden flex min-w-0 items-center gap-1 text-xs h-8 px-1.5 sm:px-2">
-              <span className="max-w-[62px] sm:max-w-[80px] truncate">{selectedGame?.label || '종목선택'}</span>
-              <ChevronDown className="w-3 h-3" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start" className="w-48">
-            {TRADING_GAMES.map(game => (
-              <DropdownMenuItem
-                key={game.id}
-                onClick={() => onSelectGame?.(game.id)}
-                className={cn(
-                  "cursor-pointer",
-                  selectedGameId === game.id && "bg-primary/10 text-primary"
-                )}
-              >
-                {game.label}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-        
-        {/* Desktop: Game tabs */}
-        <nav className="hidden lg:flex items-center gap-2 text-sm font-medium">
-          {TRADING_GAMES.map(game => (
-            <button
-              key={game.id}
-              onClick={() => onSelectGame?.(game.id)}
-              data-testid={`nav-game-${game.id}`}
-              className={cn(
-                "flex items-center gap-1.5 px-4 py-1.5 rounded-md transition-all text-xs",
-                selectedGameId === game.id 
-                  ? 'bg-primary/20 text-primary' 
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'
-              )}
-            >
-              <SymbolIcon symbol={game.symbol} size={16} />
-              <span className="font-medium">{game.label}</span>
-            </button>
-          ))}
-        </nav>
       </div>
 
       {/* Desktop: Page navigation links */}
