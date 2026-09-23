@@ -88,18 +88,20 @@ export function MarketShowcase() {
         .nav-cta { border:1px solid rgba(201,169,107,.7); color:#e3c992; padding:11px 17px; background:rgba(201,169,107,.08); cursor:pointer; letter-spacing:.02em; }
         .nav-cta:hover { background:var(--gold); color:#081522; }
         .menu-button { display:none; border:0; background:none; color:white; }
-        .hero { position:relative; min-height:700px; display:flex; align-items:center; padding:160px clamp(18px,7vw,112px) 92px; isolation:isolate; }
+        .hero { position:relative; min-height:700px; display:flex; align-items:flex-start; justify-content:center; padding:182px clamp(18px,7vw,112px) 92px; isolation:isolate; text-align:center; }
         .hero-bg { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center; }
-        .hero:before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(3,16,28,.96) 0%,rgba(4,20,32,.68) 43%,rgba(4,17,27,.35) 100%), linear-gradient(0deg,#07131f 0%,transparent 33%,rgba(3,13,23,.72) 100%); }
-        .hero-content { width:min(760px,100%); animation:rise .8s ease both; }
-        .eyebrow { color:var(--gold); font:11px 'Space Mono',monospace; letter-spacing:.24em; text-transform:uppercase; }
-        .hero h1 { margin:24px 0 22px; max-width:720px; font-size:clamp(43px,6vw,79px); line-height:1.03; letter-spacing:-.055em; font-weight:500; }
-        .hero h1 em { color:#d3b77e; font-style:normal; }
-        .hero-copy { max-width:515px; color:#b2c3c6; font-size:17px; line-height:1.75; }
-        .hero-actions { display:flex; align-items:center; gap:12px; margin-top:34px; }
-        .primary { border:0; background:var(--gold); color:#071522; padding:15px 24px; font-weight:700; cursor:pointer; transition:transform .2s, background .2s; }
-        .primary:hover { transform:translateY(-2px); background:#e0c48d; }
-        .secondary { border:1px solid rgba(225,233,226,.4); color:#eef3ef; background:rgba(5,24,36,.34); padding:14px 22px; cursor:pointer; }
+        .hero:before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(4,13,29,.9) 0%,rgba(4,13,29,.55) 38%,rgba(4,13,29,.1) 67%,rgba(7,19,31,.58) 100%); }
+        .hero-content { width:min(820px,100%); animation:rise .8s ease both; }
+        .hero h1 { margin:0 auto 21px; max-width:820px; font-size:clamp(36px,4.2vw,58px); line-height:1.08; letter-spacing:-.045em; font-weight:700; color:#fff; text-shadow:0 2px 22px rgba(0,0,0,.28); }
+        .hero h1 em { color:#fff; font-style:normal; }
+        .hero h1 .hero-highlight { background:linear-gradient(90deg,#377dff 0%,#1f65ff 48%,#2dd2dc 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .hero-copy { max-width:640px; margin:0 auto; color:#fff; font-size:18px; font-weight:600; line-height:1.5; text-shadow:0 2px 14px rgba(0,0,0,.45); }
+        .hero-actions { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:70px; }
+        .hero-actions button { min-width:245px; min-height:50px; font-size:14px; font-weight:600; cursor:pointer; transition:transform .2s,filter .2s,box-shadow .2s,border-color .2s; }
+        .primary { border:1px solid rgba(77,154,255,.9); background:linear-gradient(90deg,#397bff 0%,#2e88ff 48%,#46d4d0 100%); color:#fff; box-shadow:0 9px 28px rgba(46,128,255,.2); }
+        .primary:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 12px 34px rgba(46,128,255,.34); }
+        .secondary { border:1px solid #3476c8; color:#dbeaff; background:rgba(5,20,43,.42); box-shadow:inset 0 0 0 1px rgba(60,119,212,.08); }
+        .secondary:hover { transform:translateY(-2px); border-color:#48c6dd; background:rgba(20,60,110,.35); }
         .hero-foot { position:absolute; right:clamp(18px,7vw,112px); bottom:60px; display:flex; gap:32px; color:#9db2b5; font:10px 'Space Mono',monospace; letter-spacing:.12em; }
         .hero-foot span { display:flex; gap:8px; align-items:center; }
         .live-dot { width:6px; height:6px; background:#9bbd9b; border-radius:50%; box-shadow:0 0 0 5px rgba(155,189,155,.12); }
@@ -163,9 +165,9 @@ export function MarketShowcase() {
         .notice-popover p { margin:0; color:#5d7375; font-size:13px; line-height:1.6; }
         @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
         @media (max-width:820px) {
-          .utility-right { display:none; } .nav { height:68px; } .nav-links,.nav-cta { display:none; } .menu-button { display:block; } .hero { min-height:650px; padding-top:145px; } .hero-foot { left:18px; right:auto; bottom:31px; gap:15px; flex-wrap:wrap; } .hero-foot span:last-child { display:none; } .section { padding-top:70px; padding-bottom:70px; } .market-layout,.interval-grid { grid-template-columns:1fr; } .interval-grid { gap:35px; } .confidence-grid { grid-template-columns:1fr 1fr; gap:32px 0; } .confidence-lead { grid-column:span 2; padding:0 0 12px; } .proof:nth-child(2) { border-left:0; } }
+          .utility-right { display:none; } .nav { height:68px; } .nav-links,.nav-cta { display:none; } .menu-button { display:block; } .hero { min-height:650px; padding-top:155px; } .hero-actions { margin-top:54px; } .hero-foot { left:18px; right:auto; bottom:31px; gap:15px; flex-wrap:wrap; } .hero-foot span:last-child { display:none; } .section { padding-top:70px; padding-bottom:70px; } .market-layout,.interval-grid { grid-template-columns:1fr; } .interval-grid { gap:35px; } .confidence-grid { grid-template-columns:1fr 1fr; gap:32px 0; } .confidence-lead { grid-column:span 2; padding:0 0 12px; } .proof:nth-child(2) { border-left:0; } }
         @media (max-width:520px) {
-          .logo { width:160px; } .hero h1 { font-size:42px; } .hero-copy { font-size:15px; } .hero-actions { flex-direction:column; align-items:stretch; } .hero-actions button { width:100%; } .section-header { display:block; } .section-intro { margin-top:17px; } .market-card-grid { grid-template-columns:1fr; } .market-card { min-height:145px; } .selected-panel { min-height:340px; } .confidence-grid { grid-template-columns:1fr; } .confidence-lead { grid-column:auto; } .proof { border-left:0; border-top:1px solid var(--line); padding:23px 0 0; } .proof svg { margin-bottom:15px; } footer { flex-direction:column; align-items:flex-start; } }
+          .logo { width:160px; } .hero h1 { font-size:36px; } .hero-copy { font-size:15px; } .hero-actions { flex-direction:column; align-items:stretch; margin-top:42px; } .hero-actions button { width:100%; min-width:0; } .section-header { display:block; } .section-intro { margin-top:17px; } .market-card-grid { grid-template-columns:1fr; } .market-card { min-height:145px; } .selected-panel { min-height:340px; } .confidence-grid { grid-template-columns:1fr; } .confidence-lead { grid-column:auto; } .proof { border-left:0; border-top:1px solid var(--line); padding:23px 0 0; } .proof svg { margin-bottom:15px; } footer { flex-direction:column; align-items:flex-start; } }
       `}</style>
 
       <div className="utility"><span>GLOBAL MARKET ACCESS · MULTIBANK GROUP</span><div className="utility-right"><span>고객센터 02 6091 0600</span><span>공지사항</span><span>KOR / KRW</span></div></div>
@@ -186,10 +188,9 @@ export function MarketShowcase() {
         <section className="hero">
           <img className="hero-bg" src="/__mockup/images/multibank-hero-original.webp" alt="" aria-hidden="true" />
           <div className="hero-content">
-            <div className="eyebrow">WORLD MARKETS · ONE PLATFORM</div>
-            <h1>세계의 움직임을 읽고,<br /><em>기회를 먼저 만나세요.</em></h1>
-            <p className="hero-copy">글로벌 주요 지수의 흐름을 한 화면에서 확인하고, 명확한 기준으로 거래를 시작하세요. 빠르게 움직이는 시장에도 흔들리지 않도록.</p>
-            <div className="hero-actions"><button className="primary" onClick={() => scrollTo("markets")}>시장 둘러보기 <ArrowRight size={15} style={{ verticalAlign: "middle", marginLeft: 8 }} /></button><button className="secondary" onClick={() => setNoticeOpen(true)}>로그인</button></div>
+            <h1>MultiBank <span className="hero-highlight">Global Markets</span> Trading</h1>
+            <p className="hero-copy">Trade with the World's Largest and Most Regulated<br />Financial Derivatives Institution</p>
+            <div className="hero-actions"><button className="primary" onClick={() => scrollTo("markets")}>지금 거래하기</button><button className="secondary" onClick={() => setNoticeOpen(true)}>무료로 시작하기</button></div>
           </div>
           <div className="hero-foot"><span><i className="live-dot" /> 실시간 시장 데이터</span><span>6 GLOBAL INDICES</span><span>SECURE ACCESS</span></div>
         </section>
