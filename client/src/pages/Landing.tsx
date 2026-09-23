@@ -1141,23 +1141,37 @@ export default function Landing() {
               );
             })()}
 
-            <div className="mt-24">
-              <div className="max-w-3xl">
-                <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">03 / FOCUS MARKETS</p>
-                <h2 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-white md:text-6xl">지금 주목하는<br />시장 데이터</h2>
-              </div>
-              <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-5">
-                {overviewData.filter((item) => item.symbol === "SP500" || item.symbol === "GOLD").sort((a, b) => ["SP500", "GOLD"].indexOf(a.symbol) - ["SP500", "GOLD"].indexOf(b.symbol)).map((item, index) => {
+            <section className="mt-28 text-center">
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">03 / VORA MARKETS</p>
+              <h2 className="mt-5 text-5xl font-semibold tracking-[-0.05em] text-white md:text-8xl">VORA <span className="text-[#D6A84F]">Markets</span></h2>
+              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55">글로벌 시장의 중심,<br className="sm:hidden" /> VORA Markets에서 투자하세요</p>
+              <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-white/35">S&amp;P500 · 다우존스 · 달러지수 5분 거래</p>
+              <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-4 text-left">
+                {overviewData.filter((item) => ["SP500", "GOLD", "KOSPI", "KOSDAQ"].includes(item.symbol)).map((item) => {
                   const positive = item.changePercent >= 0;
-                  return <article className="relative min-w-[min(86vw,560px)] snap-start overflow-hidden rounded-[28px] border border-white/15 bg-[#0b1d34] p-6 shadow-[0_20px_60px_rgba(0,0,0,.2)] md:p-9" key={item.symbol} data-testid={`card-market-chart-${item.symbol}`}>
-                    <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-[#D6A84F]/10 blur-3xl" />
-                    <div className="relative flex items-start justify-between"><div><p className="font-mono text-[10px] tracking-[0.18em] text-[#D6A84F]">0{index + 1} / INDEX</p><h3 className="mt-4 text-3xl font-medium text-white">{item.name}</h3></div><span className="font-mono text-[10px] text-white/40">LIVE</span></div>
-                    <svg viewBox="0 0 120 50" preserveAspectRatio="none" className="relative mt-12 h-40 w-full"><path d={generateSparklinePath(item.priceHistory)} fill="none" stroke={positive ? "#D6A84F" : "#126BFF"} strokeWidth="1.5" vectorEffect="non-scaling-stroke" /></svg>
-                    <div className="relative mt-4 flex items-end justify-between border-t border-white/15 pt-5"><div><p className="font-mono text-2xl text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p className={`mt-1 font-mono text-xs ${positive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</p></div><Button variant="ghost" className="h-9 rounded-full border border-white/25 px-5 font-mono text-[10px] text-white hover:border-[#D6A84F] hover:text-[#D6A84F]" onClick={handleTradeClick}>거래하기</Button></div>
+                  return <article key={item.symbol} className="min-w-[270px] snap-start rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-6 transition-transform hover:-translate-y-1">
+                    <div className="flex items-center justify-between"><p className="font-mono text-xs text-white/50">{item.symbol}</p><span className={`font-mono text-[10px] ${positive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
+                    <p className="mt-8 font-mono text-2xl text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                    <p className="mt-2 text-xs text-white/45">{item.name}</p>
+                    <Button variant="ghost" className="mt-7 h-9 rounded-full border border-white/20 px-4 font-mono text-[10px] text-white hover:border-[#D6A84F] hover:text-[#D6A84F]" onClick={handleTradeClick}>거래하기</Button>
                   </article>;
                 })}
               </div>
-            </div>
+            </section>
+            <section className="mt-28">
+              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">04 / WHY VORA MARKETS</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 VORA Markets인가?</h2></div>
+              <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                {[
+                  { icon: TrendingUp, title: "실시간 시세", description: "글로벌 지수의 가격 변동을 지연 없이 실시간으로 확인하세요." },
+                  { icon: Award, title: "투명한 정산", description: "명확한 기준의 스트라이크 가격으로 공정하게 정산됩니다." },
+                  { icon: Shield, title: "자산 보안", description: "은행급 보안 시스템으로 회원님의 자산을 안전하게 보호합니다." },
+                  { icon: Headphones, title: "24시간 운영", description: "연중무휴 24시간, 언제든 원하는 시간에 거래할 수 있습니다." },
+                ].map((feature, index) => <div key={index} className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 transition-transform hover:-translate-y-1" data-testid={`card-feature-${index}`}>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D6A84F]/15"><feature.icon className="h-7 w-7 text-[#D6A84F]" /></div>
+                  <h3 className="mt-7 text-lg font-bold text-white">{feature.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/50">{feature.description}</p>
+                </div>)}
+              </div>
+            </section>
           </div>
         </section>
         <footer className="border-t border-white/15 px-4 py-8 md:px-6">
