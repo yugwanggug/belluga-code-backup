@@ -629,31 +629,25 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-[#03070D] text-white">
       {/* Header */}
-      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#071525]/95 backdrop-blur-xl">
-        <div className="hidden border-b border-white/10 bg-[#050e1c] md:block">
-          <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-6 font-mono text-[9px] tracking-[0.12em] text-white/45">
-            <span>GLOBAL MARKET ACCESS · MULTI BANK GROUP</span>
-            <div className="flex items-center gap-5"><span>고객센터</span><button onClick={() => setShowAnnouncementsModal(true)} className="transition-colors hover:text-[#D6A84F]">공지사항</button><span className="text-white/25">KOR / KRW</span></div>
-          </div>
-        </div>
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-transparent">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-[4.5rem] md:px-6">
           {/* Logo */}
           <div className="flex items-center gap-3 md:gap-5 min-w-0">
             <Link href="/" data-testid="link-logo" className="flex items-center shrink-0">
-              <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-6 w-auto object-contain md:h-8" />
+              <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-8 w-auto object-contain md:h-10 lg:h-11" />
             </Link>
             
             {/* Desktop Navigation */}
             <nav className="ml-4 hidden items-center gap-5 md:flex lg:ml-8 lg:gap-7">
               <DropdownMenu>
-                <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]" data-testid="nav-options-trading">
+                <DropdownMenuTrigger className="flex items-center gap-1 whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]" data-testid="nav-options-trading">
                   옵션거래
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="bg-white border-black/10">
                   {CRYPTO_ASSETS.map((stock) => (
                     <DropdownMenuItem 
                       key={stock.symbol}
-                      className="text-gray-700 hover:text-[#071525] hover:bg-[#D6A84F]/10 cursor-pointer"
+                      className="text-gray-700 hover:text-[#1F65FF] hover:bg-[#2E88FF]/10 cursor-pointer"
                       onClick={() => {
                         if (user) {
                           setLocation("/trade");
@@ -676,18 +670,18 @@ export default function Landing() {
                     setShowLoginModal(true);
                   }
                 }}
-                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]" 
+                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]" 
                 data-testid="nav-trade-history"
               >
                 거래내역
               </button>
               <DropdownMenu>
-                <DropdownMenuTrigger className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]" data-testid="nav-deposit-withdrawal">
+                <DropdownMenuTrigger className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]" data-testid="nav-deposit-withdrawal">
                   입출금
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="bg-white border-black/10">
                   <DropdownMenuItem
-                    className="cursor-pointer text-gray-700 hover:bg-[#D6A84F]/10 hover:text-[#071525]"
+                    className="cursor-pointer text-gray-700 hover:bg-[#2E88FF]/10 hover:text-[#1F65FF]"
                     data-testid="nav-deposit"
                     onClick={() => {
                       if (!user) { setShowLoginModal(true); return; }
@@ -700,7 +694,7 @@ export default function Landing() {
                     입금신청
                   </DropdownMenuItem>
                   <DropdownMenuItem
-                    className="cursor-pointer text-gray-700 hover:bg-[#D6A84F]/10 hover:text-[#071525]"
+                    className="cursor-pointer text-gray-700 hover:bg-[#2E88FF]/10 hover:text-[#1F65FF]"
                     data-testid="nav-withdrawal"
                     onClick={() => {
                       if (!user) { setShowLoginModal(true); return; }
@@ -716,21 +710,21 @@ export default function Landing() {
               </DropdownMenu>
               <button 
                 onClick={() => setShowAnnouncementsModal(true)}
-                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]" 
+                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]" 
                 data-testid="nav-announcements"
               >
                 공지
               </button>
               <button 
                 onClick={() => setShowCustomerServiceModal(true)}
-                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]" 
+                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]" 
                 data-testid="nav-customer-service"
               >
                 고객센터
               </button>
               <button 
                 onClick={() => document.getElementById('market-overview')?.scrollIntoView({ behavior: 'smooth' })}
-                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#D6A84F]"
+                className="whitespace-nowrap text-xs font-medium text-white/70 transition-colors hover:text-[#46D4D0]"
                 data-testid="nav-market-data"
               >
                 시장데이터
@@ -744,7 +738,7 @@ export default function Landing() {
               <>
                 {/* Balance Display */}
                 <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-none px-3 py-1.5">
-                  <Wallet className="w-4 h-4 text-[#D6A84F]" />
+                  <Wallet className="w-4 h-4 text-[#46D4D0]" />
                   <span className="text-white/55 text-xs">보유금액</span>
                   <span className="text-white font-bold text-sm" data-testid="text-header-balance">
                     {balanceData?.balance ? Math.floor(parseFloat(balanceData.balance)).toLocaleString() : '0'}원
@@ -785,7 +779,7 @@ export default function Landing() {
                 </span>
                 {user.role === 'admin' ? (
                   <Button 
-                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
+                    className="rounded-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold shadow-[0_10px_30px_rgba(46,136,255,.22)] hover:brightness-105" 
                     data-testid="button-header-admin"
                     onClick={() => setLocation("/admin")}
                   >
@@ -793,7 +787,7 @@ export default function Landing() {
                   </Button>
                 ) : (
                   <Button 
-                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
+                    className="rounded-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold shadow-[0_10px_30px_rgba(46,136,255,.22)] hover:brightness-105" 
                     data-testid="button-header-trade"
                     onClick={() => setLocation("/trade")}
                   >
@@ -820,7 +814,7 @@ export default function Landing() {
                   로그인
                 </Button>
                 <Button 
-                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
+                    className="rounded-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold shadow-[0_10px_30px_rgba(46,136,255,.22)] hover:brightness-105" 
                   data-testid="button-header-register"
                   onClick={() => setShowRegisterModal(true)}
                 >
@@ -843,8 +837,8 @@ export default function Landing() {
               </SheetHeader>
               <nav className="flex flex-col gap-2 mt-6">
                 {user && (
-                  <div className="flex items-center gap-2 bg-[#F5F3FF] border border-[#6D4FD9]/15 rounded-lg px-3 py-2 mb-4">
-                    <Wallet className="w-4 h-4 text-[#6D4FD9]" />
+                  <div className="mb-4 flex items-center gap-2 rounded-lg border border-[#2E88FF]/20 bg-[#F2F7FF] px-3 py-2">
+                    <Wallet className="w-4 h-4 text-[#2E88FF]" />
                     <span className="text-gray-500 text-xs">보유금액</span>
                     <span className="text-[#181A2A] font-bold text-sm">
                       {balanceData?.balance ? Math.floor(parseFloat(balanceData.balance)).toLocaleString() : '0'}원
@@ -861,7 +855,7 @@ export default function Landing() {
                     }
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   옵션거래
@@ -875,7 +869,7 @@ export default function Landing() {
                     }
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   거래내역
@@ -887,7 +881,7 @@ export default function Landing() {
                     setDepositAmount(''); setDepositSenderName(user?.name || user?.accountHolder || ''); setShowDepositPageModal(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   입금신청
@@ -900,7 +894,7 @@ export default function Landing() {
                     setWithdrawalAmount(''); setShowWithdrawalPageModal(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   출금신청
@@ -910,7 +904,7 @@ export default function Landing() {
                     setShowAnnouncementsModal(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   공지사항
@@ -921,7 +915,7 @@ export default function Landing() {
                       openMyPage();
                       setMobileMenuOpen(false);
                     }}
-                    className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                    className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                     style={{ WebkitTapHighlightColor: 'transparent' }}
                     data-testid="mobile-nav-mypage"
                   >
@@ -933,7 +927,7 @@ export default function Landing() {
                     setShowCustomerServiceModal(true);
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   고객센터
@@ -947,7 +941,7 @@ export default function Landing() {
                     }
                     setMobileMenuOpen(false);
                   }}
-                  className="text-left text-gray-600 hover:text-[#6D4FD9] py-3 border-b border-black/5 w-full touch-manipulation"
+                  className="w-full touch-manipulation border-b border-black/5 py-3 text-left text-gray-600 hover:text-[#1F65FF]"
                   style={{ WebkitTapHighlightColor: 'transparent' }}
                 >
                   쪽지함
@@ -959,14 +953,14 @@ export default function Landing() {
                       <p className="text-gray-500 text-sm mb-2">{user.username}님</p>
                       {user.role === 'admin' && (
                         <Button 
-                          className="w-full bg-gradient-to-r from-[#4F3CC9] to-[#8B5CF6] hover:opacity-90 text-white font-semibold" 
+                          className="w-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold hover:opacity-90" 
                           onClick={() => { setLocation("/admin"); setMobileMenuOpen(false); }}
                         >
                           관리자
                         </Button>
                       )}
                       <Button 
-                        className="w-full bg-gradient-to-r from-[#4F3CC9] to-[#8B5CF6] hover:opacity-90 text-white font-semibold" 
+                        className="w-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold hover:opacity-90" 
                         onClick={() => { setLocation("/trade"); setMobileMenuOpen(false); }}
                       >
                         거래하기
@@ -989,7 +983,7 @@ export default function Landing() {
                         로그인
                       </Button>
                       <Button 
-                        className="w-full bg-gradient-to-r from-[#4F3CC9] to-[#8B5CF6] hover:opacity-90 text-white font-semibold" 
+                        className="w-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-white font-semibold hover:opacity-90" 
                         onClick={() => { setShowRegisterModal(true); setMobileMenuOpen(false); }}
                       >
                         회원가입
@@ -1003,8 +997,8 @@ export default function Landing() {
         </div>
       </header>
 
-        <main className="bg-[#03070D] pt-14 md:pt-16">
-          <section className="relative isolate flex min-h-[calc(100svh-56px)] overflow-hidden md:min-h-[calc(100svh-64px)]">
+        <main className="bg-[#03070D]">
+          <section className="relative isolate flex min-h-screen overflow-hidden">
             <img
               src="/multibank-hero-original.webp"
               alt=""
@@ -1017,14 +1011,6 @@ export default function Landing() {
             <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#03070D]/80 to-transparent" />
 
             <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-6 pt-8 md:px-10 md:pb-8 md:pt-10">
-              <div className="flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[9px] tracking-[0.18em] text-white/55 md:text-[11px]">
-                <span>MULTI BANK GROUP</span>
-                <span className="flex items-center gap-2">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D6A84F] shadow-[0_0_12px_#D6A84F]" />
-                  GLOBAL MARKET ACCESS
-                </span>
-              </div>
-
               <div className="flex flex-1 items-start justify-center pb-48 pt-14 text-center sm:pb-52 md:items-center md:pb-40 md:pt-0">
                 <div className="mx-auto max-w-5xl">
                   <h1
@@ -1078,7 +1064,7 @@ export default function Landing() {
           </section>
 
         <section id="market-overview" className="relative overflow-hidden px-4 pb-20 pt-8 md:px-6 md:pb-28 md:pt-12">
-          <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(214,168,79,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(214,168,79,.08)_1px,transparent_1px)] [background-size:88px_88px]" />
+          <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(46,136,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(46,136,255,.08)_1px,transparent_1px)] [background-size:88px_88px]" />
           <div className="relative mx-auto max-w-7xl">
             <div className="mb-7 flex items-center justify-between gap-4 overflow-x-auto pb-1">
               <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#071525]/90 p-1.5">
@@ -1086,7 +1072,7 @@ export default function Landing() {
                   <button
                     key={category}
                     onClick={() => setMarketCategory(category)}
-                    className={`rounded-full px-5 py-2.5 font-mono text-[10px] tracking-[0.12em] transition-colors ${marketCategory === category ? "bg-[#D6A84F] text-[#071525]" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
+                    className={`rounded-full px-5 py-2.5 font-mono text-[10px] tracking-[0.12em] transition-colors ${marketCategory === category ? "bg-gradient-to-r from-[#397BFF] to-[#46D4D0] text-white" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
                   >
                     {category === "all" ? "전체 시장" : "지수"}
                   </button>
@@ -1104,37 +1090,37 @@ export default function Landing() {
                   <div className="grid min-h-[430px] overflow-hidden rounded-[28px] border border-white/15 bg-[#071525]/90 shadow-[0_24px_80px_rgba(0,0,0,.22)] lg:grid-cols-[.88fr_1.12fr]">
                     <div className="flex flex-col justify-between border-b border-white/15 p-6 md:p-10 lg:border-b-0 lg:border-r">
                       <div>
-                        <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">02 / MARKETS</p>
-                        <h2 className="mt-6 max-w-md text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-6xl">시장의 흐름을<br /><span className="text-[#D6A84F]">한눈에 읽다</span></h2>
+                        <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">02 / MARKETS</p>
+                        <h2 className="mt-6 max-w-md text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-6xl">시장의 흐름을<br /><span className="bg-gradient-to-r from-[#377DFF] to-[#46D4D0] bg-clip-text text-transparent">한눈에 읽다</span></h2>
                         <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">글로벌 주요 지수의 현재 움직임을 한 화면에서 확인하세요.</p>
                       </div>
                       <div className="mt-10 grid max-w-sm grid-cols-2 gap-3">
                         <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">SELECTED MARKET</p><p className="mt-2 font-mono text-lg text-white">{lead.symbol}</p></div>
-                        <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">CHANGE</p><p className={`mt-2 font-mono text-lg ${leadPositive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{leadPositive ? "+" : ""}{lead.changePercent.toFixed(2)}%</p></div>
+                        <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">CHANGE</p><p className={`mt-2 font-mono text-lg ${leadPositive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{leadPositive ? "+" : ""}{lead.changePercent.toFixed(2)}%</p></div>
                       </div>
                     </div>
                     <div className="relative min-h-[330px] overflow-hidden bg-[#091a30] p-5 md:p-9">
                       <div className="absolute inset-0 opacity-25 [background-image:linear-gradient(rgba(255,255,255,.1)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.1)_1px,transparent_1px)] [background-size:46px_46px]" />
                       <div className="relative flex items-start justify-between">
                         <div><p className="font-mono text-[10px] tracking-[0.18em] text-white/40">MARKET TERMINAL / LIVE</p><h3 className="mt-3 text-2xl font-medium text-white">{lead.name}</h3></div>
-                        <span className={`rounded-full border px-3 py-1 font-mono text-[10px] ${leadPositive ? "border-[#D6A84F]/50 text-[#D6A84F]" : "border-[#126BFF]/50 text-[#126BFF]"}`}>{leadPositive ? "UP" : "DOWN"}</span>
+                        <span className={`rounded-full border px-3 py-1 font-mono text-[10px] ${leadPositive ? "border-[#46D4D0]/50 text-[#46D4D0]" : "border-[#126BFF]/50 text-[#126BFF]"}`}>{leadPositive ? "UP" : "DOWN"}</span>
                       </div>
                       <svg viewBox="0 0 120 50" preserveAspectRatio="none" className="relative mt-12 h-36 w-full">
-                        <defs><linearGradient id="leadChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={leadPositive ? "#D6A84F" : "#126BFF"} stopOpacity=".4" /><stop offset="100%" stopColor={leadPositive ? "#D6A84F" : "#126BFF"} stopOpacity="0" /></linearGradient></defs>
+                        <defs><linearGradient id="leadChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor={leadPositive ? "#46D4D0" : "#126BFF"} stopOpacity=".4" /><stop offset="100%" stopColor={leadPositive ? "#46D4D0" : "#126BFF"} stopOpacity="0" /></linearGradient></defs>
                         <path d={`${generateSparklinePath(lead.priceHistory)} L120,50 L0,50 Z`} fill="url(#leadChartFill)" />
-                        <path d={generateSparklinePath(lead.priceHistory)} fill="none" stroke={leadPositive ? "#D6A84F" : "#126BFF"} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+                        <path d={generateSparklinePath(lead.priceHistory)} fill="none" stroke={leadPositive ? "#46D4D0" : "#126BFF"} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
                       </svg>
                       <div className="relative flex items-end justify-between border-t border-white/15 pt-5">
                         <div><p className="font-mono text-3xl text-white">{lead.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p><p className="mt-1 font-mono text-[10px] text-white/40">INDICATIVE PRICE · KRW</p></div>
-                        <Button variant="ghost" className="h-10 rounded-full border border-[#D6A84F]/60 px-5 font-mono text-[10px] text-[#D6A84F] hover:bg-[#D6A84F] hover:text-[#071525]" onClick={handleTradeClick}>거래 시작</Button>
+                        <Button variant="ghost" className="h-10 rounded-full border border-[#3476C8] bg-[#05142B]/30 px-5 font-mono text-[10px] text-[#DBEAFF] hover:border-[#48C6DD] hover:bg-[#143C6E]/35 hover:text-white" onClick={handleTradeClick}>거래 시작</Button>
                       </div>
                     </div>
                   </div>
                   <div className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
                     {visibleMarkets.map((item) => {
                       const positive = item.changePercent >= 0;
-                      return <button key={item.symbol} onClick={handleTradeClick} className="group min-w-[190px] snap-start rounded-2xl border border-white/15 bg-[#071525] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#D6A84F]/70 md:min-w-[210px]">
-                        <div className="flex items-center justify-between"><span className="font-mono text-xs text-white">{item.symbol}</span><span className={`font-mono text-[10px] ${positive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
+                      return <button key={item.symbol} onClick={handleTradeClick} className="group min-w-[190px] snap-start rounded-2xl border border-white/15 bg-[#071525] p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#46D4D0]/70 md:min-w-[210px]">
+                        <div className="flex items-center justify-between"><span className="font-mono text-xs text-white">{item.symbol}</span><span className={`font-mono text-[10px] ${positive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
                         <p className="mt-3 font-mono text-lg text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                         <p className="mt-1 text-[11px] text-white/40">{item.name}</p>
                       </button>;
@@ -1145,7 +1131,7 @@ export default function Landing() {
             })()}
 
             <section className="mt-28 text-center">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">03 / MULTI BANK GROUP</p>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">03 / MULTI BANK GROUP</p>
               <h2 className="mt-5 flex justify-center">
                 <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-16 w-auto object-contain md:h-24" />
               </h2>
@@ -1155,16 +1141,16 @@ export default function Landing() {
                 {overviewData.filter((item) => ["NASDAQ100", "SP500", "HANGSENG", "KOSPI", "DAX", "NIKKEI225"].includes(item.symbol)).map((item) => {
                   const positive = item.changePercent >= 0;
                   return <article key={item.symbol} className="min-w-[270px] snap-start rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-6 transition-transform hover:-translate-y-1">
-                    <div className="flex items-center justify-between"><p className="font-mono text-xs text-white/50">{item.symbol}</p><span className={`font-mono text-[10px] ${positive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
+                    <div className="flex items-center justify-between"><p className="font-mono text-xs text-white/50">{item.symbol}</p><span className={`font-mono text-[10px] ${positive ? "text-[#46D4D0]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
                     <p className="mt-8 font-mono text-2xl text-white">{item.price.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
                     <p className="mt-2 text-xs text-white/45">{item.name}</p>
-                    <Button variant="ghost" className="mt-7 h-9 rounded-full border border-white/20 px-4 font-mono text-[10px] text-white hover:border-[#D6A84F] hover:text-[#D6A84F]" onClick={handleTradeClick}>거래하기</Button>
+                    <Button variant="ghost" className="mt-7 h-9 rounded-full border border-white/20 px-4 font-mono text-[10px] text-white hover:border-[#46D4D0] hover:text-[#46D4D0]" onClick={handleTradeClick}>거래하기</Button>
                   </article>;
                 })}
               </div>
             </section>
             <section className="mt-28">
-              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">04 / WHY MULTI BANK GROUP</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 Multi Bank Group인가?</h2></div>
+              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">04 / WHY MULTI BANK GROUP</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 Multi Bank Group인가?</h2></div>
               <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {[
                   { icon: TrendingUp, title: "실시간 시세", description: "글로벌 지수의 가격 변동을 지연 없이 실시간으로 확인하세요." },
@@ -1172,22 +1158,22 @@ export default function Landing() {
                   { icon: Shield, title: "자산 보안", description: "은행급 보안 시스템으로 회원님의 자산을 안전하게 보호합니다." },
                   { icon: Headphones, title: "24시간 운영", description: "연중무휴 24시간, 언제든 원하는 시간에 거래할 수 있습니다." },
                 ].map((feature, index) => <div key={index} className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 transition-transform hover:-translate-y-1" data-testid={`card-feature-${index}`}>
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D6A84F]/15"><feature.icon className="h-7 w-7 text-[#D6A84F]" /></div>
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2E88FF]/15"><feature.icon className="h-7 w-7 text-[#46D4D0]" /></div>
                   <h3 className="mt-7 text-lg font-bold text-white">{feature.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/50">{feature.description}</p>
                 </div>)}
               </div>
             </section>
             <section className="mt-28 grid gap-5 lg:grid-cols-[1fr_1.35fr]">
-              <div className="rounded-[1.75rem] border border-[#D6A84F]/25 bg-gradient-to-br from-[#102b4a] to-[#071525] p-7 md:p-9">
-                <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">05 / INSIGHT</p>
+              <div className="rounded-[1.75rem] border border-[#2E88FF]/30 bg-gradient-to-br from-[#102b4a] to-[#071525] p-7 md:p-9">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">05 / INSIGHT</p>
                 <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-white">공지사항 &amp;<br />투자정보</h2>
                 <p className="mt-4 text-sm leading-7 text-white/50">Multi Bank Group의 새로운 소식과 안내를 확인하세요.</p>
-                <Button onClick={() => setShowAnnouncementsModal(true)} className="mt-8 rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] px-6 font-semibold text-[#071525] hover:brightness-105">공지사항 보기</Button>
+                <Button onClick={() => setShowAnnouncementsModal(true)} className="mt-8 rounded-full bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] px-6 font-semibold text-white shadow-[0_10px_30px_rgba(46,136,255,.2)] hover:brightness-105">공지사항 보기</Button>
               </div>
               <div className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 md:p-9">
-                <div className="flex items-center justify-between"><div><p className="font-mono text-[10px] tracking-[0.2em] text-white/35">LATEST UPDATES</p><h3 className="mt-3 text-xl font-medium text-white">최근 안내</h3></div><button onClick={() => setShowAnnouncementsModal(true)} className="font-mono text-[10px] text-[#D6A84F] hover:text-white">VIEW ALL →</button></div>
+                <div className="flex items-center justify-between"><div><p className="font-mono text-[10px] tracking-[0.2em] text-white/35">LATEST UPDATES</p><h3 className="mt-3 text-xl font-medium text-white">최근 안내</h3></div><button onClick={() => setShowAnnouncementsModal(true)} className="font-mono text-[10px] text-[#46D4D0] hover:text-white">VIEW ALL →</button></div>
                 <div className="mt-6 space-y-3">
-                  {announcements.length > 0 ? announcements.slice(0, 3).map((announcement) => <button key={announcement.id} onClick={() => { setSelectedAnnouncement(announcement); setShowAnnouncementsModal(true); }} className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[.03] px-4 py-3 text-left transition-colors hover:border-[#D6A84F]/40"><span className="line-clamp-1 text-sm text-white/80">{announcement.title}</span><ChevronRight className="ml-3 h-4 w-4 shrink-0 text-white/35" /></button>) : <p className="rounded-2xl border border-white/10 px-4 py-5 text-sm text-white/45">등록된 공지사항이 없습니다</p>}
+                  {announcements.length > 0 ? announcements.slice(0, 3).map((announcement) => <button key={announcement.id} onClick={() => { setSelectedAnnouncement(announcement); setShowAnnouncementsModal(true); }} className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[.03] px-4 py-3 text-left transition-colors hover:border-[#46D4D0]/40"><span className="line-clamp-1 text-sm text-white/80">{announcement.title}</span><ChevronRight className="ml-3 h-4 w-4 shrink-0 text-white/35" /></button>) : <p className="rounded-2xl border border-white/10 px-4 py-5 text-sm text-white/45">등록된 공지사항이 없습니다</p>}
                 </div>
               </div>
             </section>
@@ -1197,9 +1183,9 @@ export default function Landing() {
           <div className="mx-auto max-w-7xl">
             <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
               <div><img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-10 w-auto object-contain" /><p className="mt-5 max-w-xs text-sm leading-6 text-white/40">MULTI BANK GROUP / GLOBAL MULTI-ASSET TRADING</p></div>
-              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">MARKETS</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={handleTradeClick} className="block hover:text-white">옵션거래</button><button onClick={handleTradeClick} className="block hover:text-white">시장데이터</button><button onClick={() => setShowHistoryModal(true)} className="block hover:text-white">거래내역</button></div></div>
-              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">SUPPORT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowAnnouncementsModal(true)} className="block hover:text-white">공지사항</button><button onClick={() => setShowCustomerServiceModal(true)} className="block hover:text-white">고객센터</button><button onClick={() => setShowMessagesModal(true)} className="block hover:text-white">쪽지함</button></div></div>
-              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">ACCOUNT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowLoginModal(true)} className="block hover:text-white">로그인</button><button onClick={() => setShowRegisterModal(true)} className="block hover:text-white">회원가입</button><button onClick={handleTradeClick} className="block hover:text-white">거래 시작</button></div></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#46D4D0]">MARKETS</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={handleTradeClick} className="block hover:text-white">옵션거래</button><button onClick={handleTradeClick} className="block hover:text-white">시장데이터</button><button onClick={() => setShowHistoryModal(true)} className="block hover:text-white">거래내역</button></div></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#46D4D0]">SUPPORT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowAnnouncementsModal(true)} className="block hover:text-white">공지사항</button><button onClick={() => setShowCustomerServiceModal(true)} className="block hover:text-white">고객센터</button><button onClick={() => setShowMessagesModal(true)} className="block hover:text-white">쪽지함</button></div></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#46D4D0]">ACCOUNT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowLoginModal(true)} className="block hover:text-white">로그인</button><button onClick={() => setShowRegisterModal(true)} className="block hover:text-white">회원가입</button><button onClick={handleTradeClick} className="block hover:text-white">거래 시작</button></div></div>
             </div>
             <div className="flex flex-col justify-between gap-3 pt-7 font-mono text-[10px] tracking-[0.12em] text-white/35 sm:flex-row"><span>MULTI BANK GROUP / GLOBAL MARKET ACCESS</span><span>© 2026 MULTI BANK GROUP. ALL RIGHTS RESERVED.</span></div>
           </div>

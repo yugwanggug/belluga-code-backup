@@ -14,7 +14,7 @@ const VORA_CHART_COLORS = {
   background: '#03070D',
   text: '#FFFFFFB3',
   grid: '#10233A',
-  crosshair: '#D6A84F',
+  crosshair: '#46D4D0',
   crosshairLabel: '#071525',
   border: '#1C3856',
 };
@@ -173,11 +173,11 @@ function PriceChartComponent({ symbol, data, duration = 60 }: PriceChartProps) {
     });
 
     const series = (chart as any).addSeries(CandlestickSeries, {
-      upColor: '#D6A84F',
+      upColor: '#46D4D0',
       downColor: '#126BFF',
-      borderUpColor: '#D6A84F',
+      borderUpColor: '#46D4D0',
       borderDownColor: '#126BFF',
-      wickUpColor: '#D6A84F',
+      wickUpColor: '#46D4D0',
       wickDownColor: '#126BFF',
       priceFormat: {
         type: 'price',
@@ -420,13 +420,13 @@ function PriceChartComponent({ symbol, data, duration = 60 }: PriceChartProps) {
           <span className={`font-bold text-sm sm:text-lg truncate ${headerText}`}>{displayInfo?.name || symbol}</span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-3 flex-wrap justify-end min-w-0">
-          <span className={`text-base sm:text-xl font-bold ${isUp ? 'text-[#D6A84F]' : 'text-[#126BFF]'}`}>
+          <span className={`text-base sm:text-xl font-bold ${isUp ? 'text-[#46D4D0]' : 'text-[#126BFF]'}`}>
             {data.price.toFixed(decimals)}
           </span>
-          <span className={`text-xs sm:text-sm ${isUp ? 'text-[#D6A84F]' : 'text-[#126BFF]'}`}>
+          <span className={`text-xs sm:text-sm ${isUp ? 'text-[#46D4D0]' : 'text-[#126BFF]'}`}>
             {isUp ? '+' : ''}{data.change.toFixed(decimals)} ({isUp ? '+' : ''}{data.changePercent.toFixed(2)}%)
           </span>
-          <span className="rounded bg-[#D6A84F] px-2 py-0.5 text-xs font-semibold text-[#071525] shrink-0">
+          <span className="shrink-0 rounded bg-gradient-to-r from-[#397BFF] to-[#46D4D0] px-2 py-0.5 text-xs font-semibold text-white">
             {durationMinutes}분봉
           </span>
         </div>
@@ -437,7 +437,7 @@ function PriceChartComponent({ symbol, data, duration = 60 }: PriceChartProps) {
         <span className="text-[#126BFF]">{durationMinutes}분</span>
         <span>|</span>
         <span>서버 동기화 (KST)</span>
-        {isLoading && <span className="ml-2 text-[#D6A84F]">로딩중...</span>}
+        {isLoading && <span className="ml-2 text-[#46D4D0]">로딩중...</span>}
       </div>
 
       {/* 차트 영역: 파괴되지 않음 — 항상 살아있음 */}
