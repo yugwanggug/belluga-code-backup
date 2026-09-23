@@ -1011,7 +1011,7 @@ export default function Landing() {
             <div className="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#03070D]/80 to-transparent" />
 
             <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-6 pt-8 md:px-10 md:pb-8 md:pt-10">
-              <div className="flex flex-1 items-start justify-center pb-48 pt-14 text-center sm:pb-52 md:items-center md:pb-40 md:pt-0">
+              <div className="flex flex-1 items-center justify-center pb-6 pt-20 text-center sm:pb-8 sm:pt-20 md:pb-10 md:pt-20">
                 <div className="mx-auto max-w-5xl">
                   <h1
                     className="text-balance text-4xl font-bold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl md:text-[58px]"
@@ -1123,17 +1123,73 @@ export default function Landing() {
 
             <div className="relative mx-auto max-w-7xl px-4 md:px-6">
             <section className="mt-28">
-              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#46D4D0]">04 / WHY MULTI BANK GROUP</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 Multi Bank Group인가?</h2></div>
-              <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              <div className="text-center">
+                <h2 className="text-2xl font-semibold tracking-[-0.03em] text-white md:text-3xl">MultiBank Group의 글로벌 거래 서비스를 만나보세요</h2>
+                <p className="mt-4 text-sm leading-7 text-white/55">실시간 시장 데이터와 투명한 정산 시스템으로 더 빠르고 안정적인 거래 환경을 제공합니다.</p>
+              </div>
+              <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {[
-                  { icon: TrendingUp, title: "실시간 시세", description: "글로벌 지수의 가격 변동을 지연 없이 실시간으로 확인하세요." },
-                  { icon: Award, title: "투명한 정산", description: "명확한 기준의 스트라이크 가격으로 공정하게 정산됩니다." },
-                  { icon: Shield, title: "자산 보안", description: "은행급 보안 시스템으로 회원님의 자산을 안전하게 보호합니다." },
-                  { icon: Headphones, title: "24시간 운영", description: "연중무휴 24시간, 언제든 원하는 시간에 거래할 수 있습니다." },
-                ].map((feature, index) => <div key={index} className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 transition-transform hover:-translate-y-1" data-testid={`card-feature-${index}`}>
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2E88FF]/15"><feature.icon className="h-7 w-7 text-[#46D4D0]" /></div>
-                  <h3 className="mt-7 text-lg font-bold text-white">{feature.title}</h3><p className="mt-3 text-sm leading-relaxed text-white/50">{feature.description}</p>
-                </div>)}
+                  {
+                    icon: TrendingUp,
+                    title: "실시간 글로벌 시세",
+                    description: "세계 주요 지수의 움직임을 실시간으로 확인하세요.",
+                    points: ["6개 글로벌 핵심 지수 제공", "실시간 가격과 변동률 확인", "시장별 거래 화면 즉시 연결"],
+                    accent: "#397BFF",
+                  },
+                  {
+                    icon: Zap,
+                    title: "3분·5분 간편 거래",
+                    description: "원하는 시장과 거래 시간을 선택해 빠르게 참여하세요.",
+                    points: ["간편한 상승·하락 선택", "명확한 거래 시간 표시", "빠른 주문 접수와 결과 확인"],
+                    accent: "#FF9C42",
+                  },
+                  {
+                    icon: Award,
+                    title: "투명한 정산 시스템",
+                    description: "명확한 기준 가격을 바탕으로 거래 결과를 정산합니다.",
+                    points: ["스트라이크 가격 명확히 표시", "거래 종료 후 신속한 정산", "거래 내역과 결과 상시 확인"],
+                    accent: "#A6E34B",
+                  },
+                  {
+                    icon: Shield,
+                    title: "안전한 자산 관리",
+                    description: "안정적인 보안 환경에서 회원님의 거래를 보호합니다.",
+                    points: ["안전한 회원 인증 환경", "입출금 내역 체계적 관리", "24시간 거래 서비스 운영"],
+                    accent: "#46D4D0",
+                  },
+                ].map((feature, index) => (
+                  <article
+                    key={feature.title}
+                    className="group relative flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[linear-gradient(160deg,rgba(14,30,65,.96),rgba(7,17,39,.98))] p-6 shadow-[0_20px_55px_rgba(0,0,0,.2)] transition-all duration-300 hover:-translate-y-1 hover:border-white/20"
+                    data-testid={`card-feature-${index}`}
+                  >
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-[#2E88FF]/10">
+                      <feature.icon className="h-6 w-6 text-[#46D4D0]" />
+                    </div>
+                    <h3 className="mt-6 text-center text-xl font-semibold leading-7 text-[#5C9CFF]">{feature.title}</h3>
+                    <p className="mt-3 text-center text-xs leading-5 text-white/58">{feature.description}</p>
+                    <div className="mt-7 space-y-4">
+                      {feature.points.map((point) => (
+                        <div key={point} className="flex items-start gap-3">
+                          <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center">
+                            <span className="h-3 w-[2px] rounded-full bg-[#397BFF]" />
+                            <span className="ml-[2px] h-4 w-[2px] rounded-full bg-[#46D4D0]" />
+                            <span className="ml-[2px] h-2 w-[2px] rounded-full bg-[#5C9CFF]" />
+                          </span>
+                          <p className="text-xs leading-5 text-white/68">{point}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <Button
+                      onClick={handleTradeClick}
+                      className="mt-auto h-11 w-full rounded-full border border-white/15 bg-gradient-to-r from-[#397BFF] via-[#2E88FF] to-[#46D4D0] text-sm font-semibold text-white shadow-[0_10px_25px_rgba(46,136,255,.18)] hover:brightness-110"
+                    >
+                      거래 시작
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Button>
+                    <span className="absolute inset-x-1 bottom-0 h-[2px] rounded-full" style={{ backgroundColor: feature.accent }} />
+                  </article>
+                ))}
               </div>
             </section>
             <section className="mt-28 grid gap-5 lg:grid-cols-2">
