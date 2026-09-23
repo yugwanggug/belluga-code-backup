@@ -8,12 +8,14 @@
 
 - Run command: `npm run dev`
 - Preview port: `5000`
-- Required services: Replit PostgreSQL database and `SESSION_SECRET`
+- Required services: Replit PostgreSQL database
+- Required secrets: `SESSION_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`
 - The `Start application` workflow starts the Express server and Vite frontend together.
+- On first startup, the server initializes the database schema and creates or updates the administrator account from the configured secrets.
 
 ## Admin Credentials
-- Username: `admin`
-- Password: `admin123`
+- Configure the administrator username and password with the `ADMIN_USERNAME` and `ADMIN_PASSWORD` Replit Secrets.
+- Do not store administrator credentials in this file or commit them to the repository.
 
 ## Trading Rules
 - **Operating Hours**: 24시간 (24/7)
