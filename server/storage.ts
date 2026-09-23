@@ -118,6 +118,7 @@ export interface IStorage {
   softDeleteMessageForUser(messageId: number): Promise<void>;
   updateMessage(messageId: number, data: { title?: string; content?: string }): Promise<Message>;
   markMessageAsRead(messageId: number): Promise<void>;
+  markMessageAsReadForUser(messageId: number, userId: string): Promise<boolean>;
   markAllMessagesAsRead(userId: string): Promise<void>;
 
   // Affiliate methods
@@ -1159,6 +1160,14 @@ export class DatabaseStorage implements IStorage {
     await db.update(messages)
       .set({ isRead: true })
       .where(eq(messages.id, messageId));
+  }
+
+  async markMessageAsReadForUser(messageId: number, userId: string): Promise<boolean> {
+    const updated = await db.update(messages)
+      .set({ isRead: true })
+      .where(and(eq(messages.id, messageId), eq(messages.receiverId, userId)))
+      .returning({ id: messages.id });
+    return updated.length > 0;
   }
 
   async markAllMessagesAsRead(userId: string): Promise<void> {

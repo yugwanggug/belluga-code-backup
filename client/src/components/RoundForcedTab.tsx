@@ -8,11 +8,12 @@ import {
 } from 'lucide-react';
 
 const SYMBOL_NAMES: Record<string, string> = {
+  NASDAQ100: 'Nasdaq 100',
   SP500: 'S&P 500',
-  CRUDE: '크루드오일',
-  GOLD: 'GOLD',
-  DOW: '다우존스',
-  VIX: 'VIX',
+  HANGSENG: 'Hang Seng',
+  KOSPI: 'KOSPI',
+  DAX: 'DAX',
+  NIKKEI225: 'Nikkei 225',
 };
 
 interface RoundForcedTabProps {
@@ -21,7 +22,7 @@ interface RoundForcedTabProps {
 
 export function RoundForcedTab({ apiBase = 'admin' }: RoundForcedTabProps) {
   const [selectedSymbol, setSelectedSymbol] = useState<string>('SP500');
-  const [selectedDuration, setSelectedDuration] = useState<number>(120);
+  const [selectedDuration, setSelectedDuration] = useState<number>(180);
   const [timeLeft, setTimeLeft] = useState({ minutes: 0, seconds: 0 });
   const [currentRound, setCurrentRound] = useState(1);
   const [isToggling, setIsToggling] = useState(false);
@@ -323,7 +324,7 @@ export function RoundForcedTab({ apiBase = 'admin' }: RoundForcedTabProps) {
             <div className="space-y-3">
               <label className="text-sm text-muted-foreground font-medium">종목 선택</label>
               <div className="grid grid-cols-3 gap-2">
-                {[{ s: 'SP500', l: 'S&P 500' }, { s: 'CRUDE', l: '크루드오일' }, { s: 'GOLD', l: 'GOLD' }, { s: 'DOW', l: '다우존스' }, { s: 'VIX', l: 'VIX' }].map(({ s, l }) => (
+                {[{ s: 'NASDAQ100', l: 'Nasdaq 100' }, { s: 'SP500', l: 'S&P 500' }, { s: 'HANGSENG', l: 'Hang Seng' }, { s: 'KOSPI', l: 'KOSPI' }, { s: 'DAX', l: 'DAX' }, { s: 'NIKKEI225', l: 'Nikkei 225' }].map(({ s, l }) => (
                   <Button
                     key={s}
                     type="button"
@@ -339,7 +340,7 @@ export function RoundForcedTab({ apiBase = 'admin' }: RoundForcedTabProps) {
             <div className="space-y-3">
               <label className="text-sm text-muted-foreground font-medium">시간 선택</label>
               <div className="flex gap-2">
-                {[120].map(d => (
+                {[180, 300].map(d => (
                   <Button
                     key={d}
                     type="button"

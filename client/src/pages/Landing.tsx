@@ -27,11 +27,12 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 
 const CRYPTO_ASSETS = [
-  { symbol: "SP500", name: "S&P500 CFD" },
-  { symbol: "CRUDE", name: "크루드오일" },
-  { symbol: "GOLD", name: "GOLD" },
-  { symbol: "DOW", name: "다우존스" },
-  { symbol: "VIX", name: "VIX" },
+  { symbol: "NASDAQ100", name: "Nasdaq 100" },
+  { symbol: "SP500", name: "S&P 500" },
+  { symbol: "HANGSENG", name: "Hang Seng" },
+  { symbol: "KOSPI", name: "KOSPI" },
+  { symbol: "DAX", name: "DAX" },
+  { symbol: "NIKKEI225", name: "Nikkei 225" },
 ];
 
 const KOREAN_BANKS = [
@@ -62,20 +63,21 @@ interface LandingMarketData {
 }
 
 const TRADING_MARKETS: LandingMarketData[] = [
-  { symbol: "SP500", name: "S&P500 CFD", price: 5320.0, changePercent: 0, priceHistory: [] },
-  { symbol: "CRUDE", name: "크루드오일", price: 75.0, changePercent: 0, priceHistory: [] },
-  { symbol: "GOLD", name: "GOLD", price: 2300.0, changePercent: 0, priceHistory: [] },
-  { symbol: "DOW", name: "다우존스", price: 39500.0, changePercent: 0, priceHistory: [] },
-  { symbol: "VIX", name: "VIX", price: 18.0, changePercent: 0, priceHistory: [] },
+  { symbol: "NASDAQ100", name: "Nasdaq 100", price: 21000.0, changePercent: 0, priceHistory: [] },
+  { symbol: "SP500", name: "S&P 500", price: 5300.0, changePercent: 0, priceHistory: [] },
+  { symbol: "HANGSENG", name: "Hang Seng", price: 18500.0, changePercent: 0, priceHistory: [] },
+  { symbol: "KOSPI", name: "KOSPI", price: 2700.0, changePercent: 0, priceHistory: [] },
+  { symbol: "DAX", name: "DAX", price: 18500.0, changePercent: 0, priceHistory: [] },
+  { symbol: "NIKKEI225", name: "Nikkei 225", price: 38000.0, changePercent: 0, priceHistory: [] },
 ];
 
 const MARKET_OVERVIEW_MARKETS: LandingMarketData[] = [
+  { symbol: "NASDAQ100", name: "Nasdaq 100", price: 0, changePercent: 0, priceHistory: [] },
+  { symbol: "SP500", name: "S&P 500", price: 0, changePercent: 0, priceHistory: [] },
+  { symbol: "HANGSENG", name: "Hang Seng", price: 0, changePercent: 0, priceHistory: [] },
   { symbol: "KOSPI", name: "KOSPI", price: 0, changePercent: 0, priceHistory: [] },
-  { symbol: "KOSDAQ", name: "KOSDAQ", price: 0, changePercent: 0, priceHistory: [] },
-  { symbol: "GOLD", name: "GOLD", price: 0, changePercent: 0, priceHistory: [] },
-  { symbol: "SP500", name: "S&P500", price: 0, changePercent: 0, priceHistory: [] },
-  { symbol: "NASDAQ", name: "NASDAQ", price: 0, changePercent: 0, priceHistory: [] },
-  { symbol: "WTI", name: "WTI", price: 0, changePercent: 0, priceHistory: [] },
+  { symbol: "DAX", name: "DAX", price: 0, changePercent: 0, priceHistory: [] },
+  { symbol: "NIKKEI225", name: "Nikkei 225", price: 0, changePercent: 0, priceHistory: [] },
 ];
 
 function useLandingMarketData(endpoint: string, initialMarkets: LandingMarketData[]) {
@@ -573,6 +575,7 @@ export default function Landing() {
       name, 
       phone,
       birthDate: regBirthDate,
+      branchCode,
       bankName, 
       accountHolder, 
       accountNumber,
@@ -626,16 +629,18 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-[#03070D] text-white">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#071525]/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between border-x border-[#D6A84F]/35 px-4 md:h-16 md:px-6">
+      <header className="fixed left-0 right-0 top-0 z-50 border-b border-white/10 bg-[#071525]/95 backdrop-blur-xl">
+        <div className="hidden border-b border-white/10 bg-[#050e1c] md:block">
+          <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-6 font-mono text-[9px] tracking-[0.12em] text-white/45">
+            <span>GLOBAL MARKET ACCESS · MULTI BANK GROUP</span>
+            <div className="flex items-center gap-5"><span>고객센터</span><button onClick={() => setShowAnnouncementsModal(true)} className="transition-colors hover:text-[#D6A84F]">공지사항</button><span className="text-white/25">KOR / KRW</span></div>
+          </div>
+        </div>
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 md:h-[4.5rem] md:px-6">
           {/* Logo */}
           <div className="flex items-center gap-3 md:gap-5 min-w-0">
             <Link href="/" data-testid="link-logo" className="flex items-center shrink-0">
-              <img
-                src="/vora-logo.png"
-                alt="VORA Markets"
-                className="h-10 md:h-12 w-auto object-contain"
-              />
+              <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-6 w-auto object-contain md:h-8" />
             </Link>
             
             {/* Desktop Navigation */}
@@ -780,7 +785,7 @@ export default function Landing() {
                 </span>
                 {user.role === 'admin' ? (
                   <Button 
-                    className="bg-[#D6A84F] hover:bg-[#e3bb69] text-[#071525] font-semibold rounded-none" 
+                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
                     data-testid="button-header-admin"
                     onClick={() => setLocation("/admin")}
                   >
@@ -788,7 +793,7 @@ export default function Landing() {
                   </Button>
                 ) : (
                   <Button 
-                    className="bg-[#D6A84F] hover:bg-[#e3bb69] text-[#071525] font-semibold rounded-none" 
+                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
                     data-testid="button-header-trade"
                     onClick={() => setLocation("/trade")}
                   >
@@ -815,7 +820,7 @@ export default function Landing() {
                   로그인
                 </Button>
                 <Button 
-                    className="bg-[#D6A84F] hover:bg-[#e3bb69] text-[#071525] font-semibold rounded-none" 
+                    className="rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] text-[#071525] font-semibold shadow-[0_10px_30px_rgba(214,168,79,.18)] hover:brightness-105" 
                   data-testid="button-header-register"
                   onClick={() => setShowRegisterModal(true)}
                 >
@@ -1013,7 +1018,7 @@ export default function Landing() {
 
             <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pb-6 pt-8 md:px-10 md:pb-8 md:pt-10">
               <div className="flex items-center justify-between border-b border-white/15 pb-4 font-mono text-[9px] tracking-[0.18em] text-white/55 md:text-[11px]">
-                <span>VORA MARKETS</span>
+                <span>MULTI BANK GROUP</span>
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#D6A84F] shadow-[0_0_12px_#D6A84F]" />
                   GLOBAL MARKET ACCESS
@@ -1059,7 +1064,7 @@ export default function Landing() {
                 </div>
               </div>
 
-              <div className="grid overflow-hidden rounded-sm border border-white/15 bg-[#071525]/62 text-center backdrop-blur-md sm:grid-cols-3">
+             <div className="grid overflow-hidden rounded-[1.75rem] border border-white/15 bg-[#071525]/62 text-center shadow-[0_18px_60px_rgba(0,0,0,.22)] backdrop-blur-md sm:grid-cols-3">
                 <div className="flex items-center justify-center gap-2 border-b border-white/10 px-4 py-3.5 sm:border-b-0 sm:border-r">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" />
                   <span className="font-mono text-[10px] tracking-[0.13em] text-white/70">실시간 시장 데이터</span>
@@ -1079,13 +1084,13 @@ export default function Landing() {
           <div className="relative mx-auto max-w-7xl">
             <div className="mb-7 flex items-center justify-between gap-4 overflow-x-auto pb-1">
               <div className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-[#071525]/90 p-1.5">
-                {(["all", "index", "commodity"] as const).map((category) => (
+                {(["all", "index"] as const).map((category) => (
                   <button
                     key={category}
                     onClick={() => setMarketCategory(category)}
                     className={`rounded-full px-5 py-2.5 font-mono text-[10px] tracking-[0.12em] transition-colors ${marketCategory === category ? "bg-[#D6A84F] text-[#071525]" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
                   >
-                    {category === "all" ? "전체 시장" : category === "index" ? "지수" : "원자재"}
+                    {category === "all" ? "전체 시장" : "지수"}
                   </button>
                 ))}
               </div>
@@ -1093,7 +1098,7 @@ export default function Landing() {
             </div>
 
             {(() => {
-              const visibleMarkets = overviewData.filter((item) => marketCategory === "all" || (marketCategory === "commodity" ? ["GOLD", "WTI"].includes(item.symbol) : !["GOLD", "WTI"].includes(item.symbol)));
+              const visibleMarkets = overviewData.filter((item) => marketCategory === "all" || marketCategory === "index");
               const lead = visibleMarkets[0] || overviewData[0];
               const leadPositive = lead.changePercent >= 0;
               return (
@@ -1103,7 +1108,7 @@ export default function Landing() {
                       <div>
                         <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">02 / MARKETS</p>
                         <h2 className="mt-6 max-w-md text-4xl font-semibold leading-[1.04] tracking-[-0.04em] text-white md:text-6xl">시장의 흐름을<br /><span className="text-[#D6A84F]">한눈에 읽다</span></h2>
-                        <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">글로벌 주요 지수와 원자재의 현재 움직임을 한 화면에서 확인하세요.</p>
+                        <p className="mt-6 max-w-sm text-sm leading-7 text-white/55">글로벌 주요 지수의 현재 움직임을 한 화면에서 확인하세요.</p>
                       </div>
                       <div className="mt-10 grid max-w-sm grid-cols-2 gap-3">
                         <div className="rounded-2xl border border-white/15 bg-white/[.025] p-4"><p className="font-mono text-[10px] text-white/40">SELECTED MARKET</p><p className="mt-2 font-mono text-lg text-white">{lead.symbol}</p></div>
@@ -1142,12 +1147,14 @@ export default function Landing() {
             })()}
 
             <section className="mt-28 text-center">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">03 / VORA MARKETS</p>
-              <h2 className="mt-5 text-5xl font-semibold tracking-[-0.05em] text-white md:text-8xl">VORA <span className="text-[#D6A84F]">Markets</span></h2>
-              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55">글로벌 시장의 중심,<br className="sm:hidden" /> VORA Markets에서 투자하세요</p>
-              <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-white/35">S&amp;P500 · 다우존스 · 달러지수 5분 거래</p>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">03 / MULTI BANK GROUP</p>
+              <h2 className="mt-5 flex justify-center">
+                <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-16 w-auto object-contain md:h-24" />
+              </h2>
+              <p className="mx-auto mt-6 max-w-2xl text-sm leading-7 text-white/55">글로벌 시장의 중심,<br className="sm:hidden" /> Multi Bank Group에서 투자하세요</p>
+              <p className="mt-3 font-mono text-[10px] tracking-[0.12em] text-white/35">NASDAQ 100 · S&amp;P 500 · 글로벌 지수 3분·5분 거래</p>
               <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-4 text-left">
-                {overviewData.filter((item) => ["SP500", "GOLD", "KOSPI", "KOSDAQ"].includes(item.symbol)).map((item) => {
+                {overviewData.filter((item) => ["NASDAQ100", "SP500", "HANGSENG", "KOSPI", "DAX", "NIKKEI225"].includes(item.symbol)).map((item) => {
                   const positive = item.changePercent >= 0;
                   return <article key={item.symbol} className="min-w-[270px] snap-start rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-6 transition-transform hover:-translate-y-1">
                     <div className="flex items-center justify-between"><p className="font-mono text-xs text-white/50">{item.symbol}</p><span className={`font-mono text-[10px] ${positive ? "text-[#D6A84F]" : "text-[#126BFF]"}`}>{positive ? "+" : ""}{item.changePercent.toFixed(2)}%</span></div>
@@ -1159,7 +1166,7 @@ export default function Landing() {
               </div>
             </section>
             <section className="mt-28">
-              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">04 / WHY VORA MARKETS</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 VORA Markets인가?</h2></div>
+              <div className="text-center"><p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">04 / WHY MULTI BANK GROUP</p><h2 className="mt-5 text-4xl font-semibold tracking-[-0.04em] text-white md:text-6xl">왜 Multi Bank Group인가?</h2></div>
               <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {[
                   { icon: TrendingUp, title: "실시간 시세", description: "글로벌 지수의 가격 변동을 지연 없이 실시간으로 확인하세요." },
@@ -1172,12 +1179,31 @@ export default function Landing() {
                 </div>)}
               </div>
             </section>
+            <section className="mt-28 grid gap-5 lg:grid-cols-[1fr_1.35fr]">
+              <div className="rounded-[1.75rem] border border-[#D6A84F]/25 bg-gradient-to-br from-[#102b4a] to-[#071525] p-7 md:p-9">
+                <p className="font-mono text-[10px] tracking-[0.2em] text-[#D6A84F]">05 / INSIGHT</p>
+                <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] text-white">공지사항 &amp;<br />투자정보</h2>
+                <p className="mt-4 text-sm leading-7 text-white/50">Multi Bank Group의 새로운 소식과 안내를 확인하세요.</p>
+                <Button onClick={() => setShowAnnouncementsModal(true)} className="mt-8 rounded-full bg-gradient-to-r from-[#D6A84F] to-[#F0CA76] px-6 font-semibold text-[#071525] hover:brightness-105">공지사항 보기</Button>
+              </div>
+              <div className="rounded-[1.75rem] border border-white/15 bg-[#0b1d34] p-7 md:p-9">
+                <div className="flex items-center justify-between"><div><p className="font-mono text-[10px] tracking-[0.2em] text-white/35">LATEST UPDATES</p><h3 className="mt-3 text-xl font-medium text-white">최근 안내</h3></div><button onClick={() => setShowAnnouncementsModal(true)} className="font-mono text-[10px] text-[#D6A84F] hover:text-white">VIEW ALL →</button></div>
+                <div className="mt-6 space-y-3">
+                  {announcements.length > 0 ? announcements.slice(0, 3).map((announcement) => <button key={announcement.id} onClick={() => { setSelectedAnnouncement(announcement); setShowAnnouncementsModal(true); }} className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/[.03] px-4 py-3 text-left transition-colors hover:border-[#D6A84F]/40"><span className="line-clamp-1 text-sm text-white/80">{announcement.title}</span><ChevronRight className="ml-3 h-4 w-4 shrink-0 text-white/35" /></button>) : <p className="rounded-2xl border border-white/10 px-4 py-5 text-sm text-white/45">등록된 공지사항이 없습니다</p>}
+                </div>
+              </div>
+            </section>
           </div>
         </section>
-        <footer className="border-t border-white/15 px-4 py-8 md:px-6">
-          <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 font-mono text-[10px] tracking-[0.12em] text-white/40 sm:flex-row">
-            <span>VORA MARKETS / GLOBAL MULTI-ASSET TRADING</span>
-            <span>© 2026 VORA MARKETS. ALL RIGHTS RESERVED.</span>
+        <footer className="border-t border-white/10 bg-[#050e1c] px-4 pb-8 pt-14 md:px-6">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+              <div><img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-10 w-auto object-contain" /><p className="mt-5 max-w-xs text-sm leading-6 text-white/40">MULTI BANK GROUP / GLOBAL MULTI-ASSET TRADING</p></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">MARKETS</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={handleTradeClick} className="block hover:text-white">옵션거래</button><button onClick={handleTradeClick} className="block hover:text-white">시장데이터</button><button onClick={() => setShowHistoryModal(true)} className="block hover:text-white">거래내역</button></div></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">SUPPORT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowAnnouncementsModal(true)} className="block hover:text-white">공지사항</button><button onClick={() => setShowCustomerServiceModal(true)} className="block hover:text-white">고객센터</button><button onClick={() => setShowMessagesModal(true)} className="block hover:text-white">쪽지함</button></div></div>
+              <div><p className="font-mono text-[10px] tracking-[0.16em] text-[#D6A84F]">ACCOUNT</p><div className="mt-5 space-y-3 text-sm text-white/50"><button onClick={() => setShowLoginModal(true)} className="block hover:text-white">로그인</button><button onClick={() => setShowRegisterModal(true)} className="block hover:text-white">회원가입</button><button onClick={handleTradeClick} className="block hover:text-white">거래 시작</button></div></div>
+            </div>
+            <div className="flex flex-col justify-between gap-3 pt-7 font-mono text-[10px] tracking-[0.12em] text-white/35 sm:flex-row"><span>MULTI BANK GROUP / GLOBAL MARKET ACCESS</span><span>© 2026 MULTI BANK GROUP. ALL RIGHTS RESERVED.</span></div>
           </div>
         </footer>
       </main>
@@ -1198,7 +1224,7 @@ export default function Landing() {
                 </div>
                 <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4" data-testid="text-hero-title">
                   글로벌 시장의 중심,<br />
-                  <span className="bg-gradient-to-r from-white to-[#E4DBFF] bg-clip-text text-transparent">VORA Markets</span>에서 투자하세요
+                  <span className="bg-gradient-to-r from-white to-[#E4DBFF] bg-clip-text text-transparent">Multi Bank Group</span>에서 투자하세요
                 </h1>
                 <p className="text-white/80 text-sm md:text-base mb-8" data-testid="text-hero-description">
                   S&amp;P500 · 다우존스 · 달러지수 5분 거래
@@ -1294,7 +1320,7 @@ export default function Landing() {
             {marketData.map((item, index) => {
               const isPositive = item.changePercent >= 0;
               const priceDecimals = item.symbol === 'DXY' ? 4 : 2;
-              const nameMap: Record<string, string> = { SP500: 'S&P 500', DOW: '다우존스', DXY: '달러(DXY)' };
+              const nameMap: Record<string, string> = { NASDAQ100: 'Nasdaq 100', SP500: 'S&P 500', HANGSENG: 'Hang Seng', KOSPI: 'KOSPI', DAX: 'DAX', NIKKEI225: 'Nikkei 225' };
               return (
                 <div
                   key={item.symbol}
@@ -1425,7 +1451,7 @@ export default function Landing() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <p className="text-[#A78BFA] font-medium mb-2">02. INVESTMENT PHILOSOPHY</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white" data-testid="text-features-title">왜 VORA Markets인가?</h2>
+            <h2 className="text-3xl md:text-4xl font-bold text-white" data-testid="text-features-title">왜 Multi Bank Group인가?</h2>
           </div>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1522,11 +1548,11 @@ export default function Landing() {
         <section className="py-20 px-4 bg-[#F7F6FD]">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-[#181A2A]" data-testid="text-cta-title">
-              VORA Markets에 가입하고<br />지금 바로 시작해보세요
+              Multi Bank Group에 가입하고<br />지금 바로 시작해보세요
             </h2>
             <p className="text-gray-500 text-lg mb-10">
               당신의 첫 투자,<br />
-              믿을 수 있는 VORA Markets에서 시작하세요!
+              믿을 수 있는 Multi Bank Group에서 시작하세요!
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -1553,64 +1579,6 @@ export default function Landing() {
 
       </div>
 
-      {/* Footer */}
-      <footer className="border-t border-[#1C3856] bg-[#03070D] px-4 py-16">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-10 mb-12">
-            <div>
-              <div className="flex items-center gap-3 mb-4">
-                <span className="h-7 w-1 bg-[#D6A84F]" aria-hidden="true" />
-                <h3 className="text-xl font-bold tracking-[0.18em] text-[#D6A84F]">
-                  VORA <span className="text-white/75">MARKETS</span>
-                </h3>
-              </div>
-              <p className="text-sm leading-relaxed text-white/60">
-                안전하고 투명한 시스템으로<br />
-                빠르고 편리한 옵션 거래를 제공합니다.
-              </p>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold text-white">거래종목</h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li><Link href="/trade" className="transition-colors hover:text-[#D6A84F]" data-testid="link-trade-sp500">S&amp;P500 CDF</Link></li>
-                <li><Link href="/trade" className="transition-colors hover:text-[#D6A84F]" data-testid="link-trade-crude">크루드오일(Crude Oil)</Link></li>
-                <li><Link href="/trade" className="transition-colors hover:text-[#D6A84F]" data-testid="link-trade-gold">금/GOLD</Link></li>
-                <li><Link href="/trade" className="transition-colors hover:text-[#D6A84F]" data-testid="link-trade-dow">다우존스</Link></li>
-                <li><Link href="/trade" className="transition-colors hover:text-[#D6A84F]" data-testid="link-trade-vix">VIX</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold text-white">입출금</h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li><button onClick={() => { 
-                  if (!user) { setShowLoginModal(true); return; }
-                  if (!isWithinOperatingHours()) { toast.error("입출금 신청은 오전 09:00 ~ 18:00 사이에만 가능합니다"); return; }
-                  setDepositAmount(''); setDepositSenderName(user?.name || user?.accountHolder || ''); setShowDepositPageModal(true);
-                }} className="transition-colors hover:text-[#126BFF]" data-testid="link-deposit">입금신청</button></li>
-                <li><button onClick={() => { 
-                  if (!user) { setShowLoginModal(true); return; }
-                  if ((user as any)?.isBettingBlocked) { toast.error("거래정지 해제 이후 다시 시도해 주세요."); return; }
-                  if (!isWithinOperatingHours()) { toast.error("입출금 신청은 오전 09:00 ~ 18:00 사이에만 가능합니다"); return; }
-                  setWithdrawalAmount(''); setShowWithdrawalPageModal(true);
-                }} className="transition-colors hover:text-[#126BFF]" data-testid="link-withdraw">출금신청</button></li>
-                <li><button onClick={() => { if (user) { setShowHistoryModal(true); } else { setShowLoginModal(true); } }} className="transition-colors hover:text-[#126BFF]" data-testid="link-transaction-history">입출금내역</button></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="mb-4 font-semibold text-white">고객센터</h4>
-              <ul className="space-y-2 text-sm text-white/60">
-                <li><button onClick={() => setShowAnnouncementsModal(true)} className="transition-colors hover:text-[#D6A84F]" data-testid="link-notice">공지사항</button></li>
-                <li><button onClick={() => setShowCustomerServiceModal(true)} className="transition-colors hover:text-[#D6A84F]" data-testid="link-inquiry">고객센터</button></li>
-              </ul>
-            </div>
-          </div>
-          
-          <div className="space-y-2 border-t border-[#1C3856] pt-6 text-center text-sm text-white/40">
-            <p>© 2026 VORA Markets. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
-
       {/* Login Modal */}
       <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
         <DialogContent className="w-[calc(100vw-2rem)] max-w-md p-0 bg-transparent border-none shadow-none [&>button]:hidden max-h-[90vh] overflow-x-hidden overflow-y-auto">
@@ -1627,8 +1595,8 @@ export default function Landing() {
               </button>
               
               <div className="text-center mb-6">
-                <div className="flex items-center justify-center gap-2 mb-4">
-                  <img src="/vora-logo.png" alt="VORA Markets" className="h-10 w-auto object-contain" />
+                <div className="mx-auto mb-4 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-5 py-3">
+                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-7 w-auto object-contain" />
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900 mb-1">로그인</h2>
                 <p className="text-gray-500 text-sm">계정에 접속하여 거래를 시작하세요</p>
@@ -1713,8 +1681,8 @@ export default function Landing() {
               </button>
               
               <div className="text-center mb-4">
-                <div className="flex items-center justify-center gap-2 mb-3">
-                  <img src="/vora-logo.png" alt="VORA Markets" className="h-9 w-auto object-contain" />
+                <div className="mx-auto mb-3 flex w-fit items-center justify-center rounded-xl bg-[#071525] px-5 py-3">
+                  <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-7 w-auto object-contain" />
                 </div>
                 <h2 className="text-xl font-bold text-gray-900 mb-1">회원가입</h2>
                 <p className="text-gray-500 text-sm">지금 가입하고 거래를 시작하세요</p>
@@ -1824,6 +1792,17 @@ export default function Landing() {
                       required
                     />
                   </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs text-gray-600 font-medium">가입경로</label>
+                  <Input
+                    value={branchCode}
+                    onChange={(e) => setBranchCode(e.target.value)}
+                    placeholder="가입하게 된 경로를 입력해주세요"
+                    className="h-10 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 focus:border-[#8B5CF6]/50 text-sm"
+                    data-testid="input-reg-signup-source"
+                  />
                 </div>
 
                 <div className="pt-2 border-t border-gray-200">
@@ -2061,8 +2040,8 @@ export default function Landing() {
                           method: 'POST',
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify({
-                            title: '입금계좌 안내 요청',
-                            content: '입금계좌 정보를 안내해 주세요.',
+                            title: '입금계좌 발급 요청',
+                            content: '입금에 사용할 계좌 발급을 요청합니다. 고객센터 답변으로 계좌 정보를 안내해 주세요.',
                           }),
                         });
                         if (!res.ok) {
@@ -2080,7 +2059,7 @@ export default function Landing() {
                       className="shrink-0 text-xs bg-[#4F3CC9]/10 border border-[#4F3CC9]/30 text-[#4F3CC9] px-3 py-1 rounded-full hover:bg-[#4F3CC9]/20 transition-colors whitespace-nowrap"
                     data-testid="button-deposit-inquiry"
                   >
-                    계좌번호 문의하기
+                     입금계좌 발급 요청
                   </button>
                 </div>
               </div>

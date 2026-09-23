@@ -308,15 +308,18 @@ const KOREAN_BANKS = [
 ];
 
 const SYMBOL_NAMES: Record<string, string> = {
+  'NASDAQ100': 'Nasdaq 100',
   'SP500': 'S&P 500',
-  'CRUDE': '크루드오일',
-  'GOLD': 'GOLD',
-  'DOW': '다우존스',
-  'VIX': 'VIX',
+  'HANGSENG': 'Hang Seng',
+  'KOSPI': 'KOSPI',
+  'DAX': 'DAX',
+  'NIKKEI225': 'Nikkei 225',
 };
 
 const DURATION_NAMES: Record<number, string> = {
-  120: '2분',
+  180: '3분',
+  300: '5분',
+  120: '2분 (기존 기록)',
 };
 
 function AdminLogin() {
@@ -368,10 +371,9 @@ function AdminLogin() {
     <div className="min-h-screen bg-gradient-to-br from-[#1C0F07] via-[#120906] to-[#0A0503] flex items-center justify-center p-6">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <LearnInvestLogo variant="icon" size={64} className="rounded-xl mx-auto mb-4" />
+          <LearnInvestLogo variant="full" size={52} className="mx-auto mb-4 object-contain" />
           <h1 className="text-3xl font-bold text-white mb-2">
-            <span className="text-amber-400 font-bold">VORA Markets</span>
-            <span className="text-white ml-2">관리자</span>
+            <span className="text-white">관리자</span>
           </h1>
           <p className="text-gray-400 text-sm">관리자 계정으로 로그인하세요</p>
         </div>
@@ -446,7 +448,7 @@ function AdminLogin() {
 // Round Forced Directions Tab Component
 function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => void }) {
   const [selectedSymbol, setSelectedSymbol] = useState<string>('SP500');
-  const [selectedDuration, setSelectedDuration] = useState<number>(120);
+  const [selectedDuration, setSelectedDuration] = useState<number>(180);
   const [timeLeft, setTimeLeft] = useState({ minutes: 0, seconds: 0 });
   const [currentRound, setCurrentRound] = useState(1);
   const [isToggling, setIsToggling] = useState(false);
@@ -787,7 +789,7 @@ function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => vo
             <div className="space-y-3">
               <label className="text-sm text-muted-foreground font-medium">종목 선택</label>
               <div className="grid grid-cols-3 gap-2">
-                {[{s:'SP500',l:'S&P 500'},{s:'CRUDE',l:'크루드오일'},{s:'GOLD',l:'GOLD'},{s:'DOW',l:'다우존스'},{s:'VIX',l:'VIX'}].map(({s,l}) => (
+                {[{s:'NASDAQ100',l:'Nasdaq 100'},{s:'SP500',l:'S&P 500'},{s:'HANGSENG',l:'Hang Seng'},{s:'KOSPI',l:'KOSPI'},{s:'DAX',l:'DAX'},{s:'NIKKEI225',l:'Nikkei 225'}].map(({s,l}) => (
                   <Button
                     key={s}
                     type="button"
@@ -806,7 +808,7 @@ function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => vo
             <div className="space-y-3">
               <label className="text-sm text-muted-foreground font-medium">시간 선택</label>
               <div className="flex gap-2">
-                {[120].map(d => (
+                {[180, 300].map(d => (
                   <Button
                     key={d}
                     type="button"
@@ -1504,7 +1506,7 @@ export default function Admin() {
   // Forced betting states
   const [forcedBetUserId, setForcedBetUserId] = useState("");
   const [forcedBetSymbol, setForcedBetSymbol] = useState("SP500");
-  const [forcedBetDuration, setForcedBetDuration] = useState<number>(120);
+  const [forcedBetDuration, setForcedBetDuration] = useState<number>(180);
   const [forcedBetDirection, setForcedBetDirection] = useState<"long" | "short">("long");
   const [forcedBetAmount, setForcedBetAmount] = useState("");
   const [forcedBetUserSearch, setForcedBetUserSearch] = useState("");
@@ -1969,7 +1971,7 @@ export default function Admin() {
   });
 
   // Available symbols for maintenance
-  const availableSymbols = ["SP500", "CRUDE", "GOLD", "DOW", "VIX"];
+  const availableSymbols = ["NASDAQ100", "SP500", "HANGSENG", "KOSPI", "DAX", "NIKKEI225"];
 
   // Branch management (지점코드 관리)
   const [newBranch, setNewBranch] = useState({ code: "", name: "" });
@@ -3192,8 +3194,7 @@ export default function Admin() {
       {/* Mobile Header */}
       <div className="lg:hidden flex items-center justify-between p-3 bg-card border-b border-border sticky top-0 z-50">
         <div className="flex items-center gap-2">
-          <LearnInvestLogo variant="icon" size={28} className="rounded-lg" />
-          <span className="font-bold text-sm text-amber-400">VORA Markets</span>
+          <LearnInvestLogo variant="full" size={28} className="object-contain" />
           <span className="text-xs text-muted-foreground">관리자</span>
         </div>
         <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -3236,12 +3237,7 @@ export default function Admin() {
       {/* Desktop Sidebar */}
       <div className="hidden lg:flex w-56 bg-card border-r border-border flex-col shrink-0">
         <div className="p-4 border-b border-border">
-          <div className="flex items-center gap-2">
-            <LearnInvestLogo variant="icon" size={32} className="rounded-lg" />
-            <div>
-              <span className="font-bold text-lg text-amber-400">VORA Markets</span>
-            </div>
-          </div>
+          <LearnInvestLogo variant="full" size={34} className="object-contain" />
           <p className="text-xs text-muted-foreground mt-1">관리자 패널</p>
         </div>
 
@@ -4172,7 +4168,7 @@ export default function Admin() {
               <h2 className="text-lg font-semibold mb-4">새 지점코드 추가</h2>
               <div className="flex gap-3 items-end">
                 <div className="space-y-1 flex-1">
-                  <label className="text-xs text-muted-foreground">지점코드</label>
+                  <label className="text-xs text-muted-foreground">가입경로</label>
                   <Input
                     value={newBranch.code}
                     onChange={(e) => setNewBranch(prev => ({ ...prev, code: e.target.value }))}
@@ -5314,7 +5310,7 @@ export default function Admin() {
                 <div className="space-y-2">
                   <label className="text-sm text-muted-foreground">종목 *</label>
                   <div className="grid grid-cols-3 gap-2">
-                    {[{s:'SP500',l:'S&P 500'},{s:'CRUDE',l:'크루드오일'},{s:'GOLD',l:'GOLD'},{s:'DOW',l:'다우존스'},{s:'VIX',l:'VIX'}].map(({s,l}) => (
+                    {[{s:'NASDAQ100',l:'Nasdaq 100'},{s:'SP500',l:'S&P 500'},{s:'HANGSENG',l:'Hang Seng'},{s:'KOSPI',l:'KOSPI'},{s:'DAX',l:'DAX'},{s:'NIKKEI225',l:'Nikkei 225'}].map(({s,l}) => (
                       <Button
                         key={s}
                         type="button"
@@ -5331,7 +5327,7 @@ export default function Admin() {
                 <div className="space-y-2">
                   <label className="text-sm text-muted-foreground">거래 시간 *</label>
                   <div className="flex gap-2">
-                    {[120].map(d => (
+                    {[180, 300].map(d => (
                       <Button
                         key={d}
                         type="button"
@@ -5418,7 +5414,7 @@ export default function Admin() {
                           amount: parseFloat(forcedBetAmount),
                           duration: forcedBetDuration,
                           strikePrice: symbolPrice.price,
-                          multiplier: 2.00,
+                          multiplier: 1.95,
                         }),
                       });
 
@@ -5430,7 +5426,7 @@ export default function Admin() {
                       toast.success('강제 거래가 성공적으로 등록되었습니다');
                       setForcedBetUserId('');
                       setForcedBetSymbol('SP500');
-                      setForcedBetDuration(120);
+                      setForcedBetDuration(180);
                       setForcedBetDirection('long');
                       setForcedBetAmount('');
                       setForcedBetUserSearch('');

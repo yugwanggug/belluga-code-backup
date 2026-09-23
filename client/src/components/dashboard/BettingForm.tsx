@@ -46,7 +46,7 @@ interface GameResult {
   displayAfter?: number;
 }
 
-const MULTIPLIER = 2.00;
+const MULTIPLIER = 1.95;
 
 // Get KST Date
 const getKSTDate = (): Date => {

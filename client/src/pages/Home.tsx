@@ -58,7 +58,7 @@ class HomeErrorBoundary extends Component<
 }
 
 function HomeInner() {
-  const [selectedGameId, setSelectedGameId] = useState("SP500-120");
+  const [selectedGameId, setSelectedGameId] = useState("SP500-180");
   const [, setLocation] = useLocation();
   const marketData = useMarketData();
   
@@ -231,7 +231,7 @@ function HomeInner() {
       amount,
       duration: selectedGame.duration,
       strikePrice: currentMarket.price,
-      multiplier: 2.00,
+      multiplier: 1.95,
     });
   };
 

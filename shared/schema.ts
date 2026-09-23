@@ -66,7 +66,7 @@ export const users = pgTable("users", {
   totalBet: decimal("total_bet", { precision: 20, scale: 0 }).notNull().default("0"),
   totalWin: decimal("total_win", { precision: 20, scale: 0 }).notNull().default("0"),
   role: text("role").notNull().default("user"), // 'user', 'admin', or 'affiliate'
-  branchCode: text("branch_code"), // 지점코드
+  branchCode: text("branch_code"), // 가입경로 (legacy column name retained for compatibility)
   affiliateId: varchar("affiliate_id"), // Reference to affiliate who referred this user
   isActive: boolean("is_active").notNull().default(true),
   approvalStatus: text("approval_status").notNull().default("pending"), // 'pending', 'approved', 'rejected'
@@ -128,7 +128,7 @@ export const bets = pgTable("bets", {
   strikePrice: decimal("strike_price", { precision: 20, scale: 8 }).notNull(), // price at bet time
   closePrice: decimal("close_price", { precision: 20, scale: 8 }), // price at expiry
   payout: decimal("payout", { precision: 20, scale: 8 }), // payout amount if won
-  multiplier: decimal("multiplier", { precision: 5, scale: 2 }).notNull().default("2.00"), // win multiplier (2.00 = 100% profit)
+  multiplier: decimal("multiplier", { precision: 5, scale: 2 }).notNull().default("1.95"), // current win multiplier; historical rows retain their stored value
   outcome: text("outcome").notNull().default("pending"), // 'pending', 'win', 'lose', 'unrealized'
   betDateKey: text("bet_date_key"), // KST date used by the one-bet-per-round constraint
   forcedOutcome: text("forced_outcome"), // Admin-set outcome to be applied when timer ends: 'win', 'lose', or null

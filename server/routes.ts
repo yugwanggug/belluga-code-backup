@@ -610,11 +610,11 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Direction must be 'long' or 'short'" });
       }
 
-      if (![120].includes(duration)) {
-        return res.status(400).json({ error: "Duration must be 120 seconds" });
+      if (![180, 300].includes(duration)) {
+        return res.status(400).json({ error: "Duration must be 180 or 300 seconds" });
       }
 
-      const VALID_SYMBOLS = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
+      const VALID_SYMBOLS = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
       if (!VALID_SYMBOLS.includes(symbol)) {
         return res.status(400).json({ error: "Invalid symbol." });
       }
@@ -718,7 +718,7 @@ export async function registerRoutes(
         duration,
         roundNumber,
         strikePrice: strikePrice.toString(),
-        multiplier: '2.00',
+        multiplier: '1.95',
         expiresAt,
         betDateKey,
         forcedOutcome,
@@ -1746,7 +1746,10 @@ export async function registerRoutes(
   app.post("/api/messages/:id/read", requireAuth, async (req, res) => {
     try {
       const messageId = parseInt(req.params.id);
-      await storage.markMessageAsRead(messageId);
+      const updated = await storage.markMessageAsReadForUser(messageId, req.session.userId!);
+      if (!updated) {
+        return res.status(404).json({ error: "메시지를 찾을 수 없습니다" });
+      }
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ error: "메시지 읽음 처리에 실패했습니다" });
@@ -2481,8 +2484,8 @@ export async function registerRoutes(
   // Affiliate: Global forced (read)
   app.get("/api/affiliate/global-forced", requireAffiliate, async (req, res) => {
     try {
-      const symbols = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
-      const durations = [120];
+      const symbols = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
+      const durations = [180, 300];
       const result: Record<string, string> = {};
       for (const sym of symbols) {
         for (const dur of durations) {
@@ -3050,8 +3053,8 @@ export async function registerRoutes(
   // Global forced outcome settings (applies to ALL rounds for a symbol+duration)
   app.get("/api/admin/global-forced", requireAdmin, async (req, res) => {
     try {
-      const symbols = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
-      const durations = [120];
+      const symbols = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
+      const durations = [180, 300];
       const result: Record<string, string> = {};
       for (const sym of symbols) {
         for (const dur of durations) {
@@ -3398,12 +3401,12 @@ export async function registerRoutes(
         return res.status(400).json({ error: "방향은 long 또는 short이어야 합니다" });
       }
 
-      const validDurations = [120];
+      const validDurations = [180, 300];
       const parsedDuration = parseInt(duration);
       if (!validDurations.includes(parsedDuration)) {
-        return res.status(400).json({ error: "유효하지 않은 배팅 시간입니다 (2분만 가능)" });
+        return res.status(400).json({ error: "유효하지 않은 배팅 시간입니다 (3분 또는 5분만 가능)" });
       }
-      if (!['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'].includes(symbol)) {
+      if (!['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'].includes(symbol)) {
         return res.status(400).json({ error: "유효하지 않은 거래 종목입니다" });
       }
 
@@ -3456,7 +3459,7 @@ export async function registerRoutes(
           roundNumber,
           betDateKey,
           strikePrice: strikePrice.toString(),
-          multiplier: '2.00',
+           multiplier: '1.95',
           expiresAt,
         });
         
@@ -3671,46 +3674,49 @@ export async function registerRoutes(
   // ==================== REAL-TIME MARKET PRICES (Yahoo Finance) ====================
   // Yahoo Finance symbols for reverse lookup (kept as FOREX_TO_FINNHUB for compatibility)
   const FOREX_TO_FINNHUB: Record<string, string> = {
+    NASDAQ100: '^NDX',
     SP500: '^GSPC',
-    CRUDE: 'CL=F',
-    GOLD: 'GC=F',
-    DOW: '^DJI',
-    VIX: '^VIX',
+    HANGSENG: '^HSI',
+    KOSPI: '^KS11',
+    DAX: '^GDAXI',
+    NIKKEI225: '^N225',
   };
 
   // App symbol → Yahoo Finance symbol
   const YAHOO_SYMBOLS: Record<string, string> = {
+    NASDAQ100: '^NDX',
     SP500: '^GSPC',
-    CRUDE: 'CL=F',
-    GOLD: 'GC=F',
-    DOW: '^DJI',
-    VIX: '^VIX',
+    HANGSENG: '^HSI',
+    KOSPI: '^KS11',
+    DAX: '^GDAXI',
+    NIKKEI225: '^N225',
   };
 
   const MARKET_OVERVIEW_SYMBOLS: Record<string, string> = {
-    KOSPI: '^KS11',
-    KOSDAQ: '^KQ11',
-    GOLD: 'GC=F',
+    NASDAQ100: '^NDX',
     SP500: '^GSPC',
-    NASDAQ: '^IXIC',
-    WTI: 'CL=F',
+    HANGSENG: '^HSI',
+    KOSPI: '^KS11',
+    DAX: '^GDAXI',
+    NIKKEI225: '^N225',
   };
 
   const forexPrices: { [key: string]: { price: number; change: number; changePercent: number; high: number; low: number; volume: number; updatedAt: number; openPrice: number } } = {
+    NASDAQ100: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
     SP500: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    CRUDE: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    GOLD: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    DOW: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    VIX: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    HANGSENG: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    KOSPI: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    DAX: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    NIKKEI225: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
   };
 
   const marketOverviewPrices: { [key: string]: { price: number; change: number; changePercent: number; high: number; low: number; volume: number; updatedAt: number; openPrice: number } } = {
-    KOSPI: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    KOSDAQ: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    GOLD: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    NASDAQ100: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
     SP500: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    NASDAQ: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
-    WTI: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    HANGSENG: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    KOSPI: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    DAX: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
+    NIKKEI225: { price: 0, change: 0, changePercent: 0, high: 0, low: 0, volume: 0, updatedAt: 0, openPrice: 0 },
   };
 
   function getForexPrice(forexSymbol: string) {
@@ -3730,17 +3736,18 @@ export async function registerRoutes(
     close: number;
   }
   const candleStore: Record<string, Record<number, CandleData[]>> = {
-    SP500: { 120: [] },
-    CRUDE: { 120: [] },
-    GOLD: { 120: [] },
-    DOW: { 120: [] },
-    VIX: { 120: [] },
+    NASDAQ100: { 180: [], 300: [] },
+    SP500: { 180: [], 300: [] },
+    HANGSENG: { 180: [], 300: [] },
+    KOSPI: { 180: [], 300: [] },
+    DAX: { 180: [], 300: [] },
+    NIKKEI225: { 180: [], 300: [] },
   };
   const MAX_CANDLES = 200;
 
   async function loadCandlesFromDB() {
-    const symbols = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
-    const durations = [120];
+    const symbols = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
+    const durations = [180, 300];
     for (const symbol of symbols) {
       for (const dur of durations) {
         try {
@@ -3776,8 +3783,8 @@ export async function registerRoutes(
     const BELOW_THRESHOLD = 0.08; // 캔들 최솟값이 현재가 8% 아래
     const ABOVE_THRESHOLD = 0.04; // 캔들 최댓값이 현재가 4% 위
     const FILTER_THRESHOLD = 0.10; // 개별 캔들 ±10% 범위 밖 제거
-    const symbols = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
-    const durations = [120];
+    const symbols = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
+    const durations = [180, 300];
     let cleaned = 0;
     for (const symbol of symbols) {
       const realPrice = forexPrices[symbol]?.price;
@@ -3853,8 +3860,8 @@ export async function registerRoutes(
           }
         }
 
-        for (const sym of ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX']) {
-          for (const d of [120]) {
+        for (const sym of ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225']) {
+          for (const d of [180, 300]) {
             if (candleStore[sym][d].length > MAX_CANDLES + 50) {
               try { await storage.deleteOldForexCandles(sym, d, MAX_CANDLES); } catch (e) {}
             }
@@ -3865,7 +3872,7 @@ export async function registerRoutes(
   }
 
   function updateCandles(symbol: string, price: number, timestamp: number) {
-    const durations = [120];
+    const durations = [180, 300];
     for (const dur of durations) {
       const candles = candleStore[symbol]?.[dur];
       if (!candles) continue;
@@ -4031,10 +4038,10 @@ export async function registerRoutes(
   // 1초마다 미세 변동 적용 (시세 폴링 사이 자연스러운 움직임)
   function applyMicroFluctuation() {
     const now = Date.now();
-    for (const symbol of ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX']) {
+    for (const symbol of ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225']) {
       const prev = forexPrices[symbol];
       if (prev.price <= 0) continue;
-      const vol = symbol === 'VIX' ? 0.0001 : 0.00004;
+      const vol = 0.00004;
       const micro = prev.price * vol * (Math.random() - 0.5) * 2;
       const newPrice = prev.price + micro;
       forexPrices[symbol] = {
@@ -4061,10 +4068,11 @@ export async function registerRoutes(
   // ==================== FALLBACK SIMULATION (Yahoo Finance 장애 시) ====================
   const DEFAULT_PRICES: Record<string, number> = {
     SP500: 6575.0,
-    CRUDE: 75.0,
-    GOLD: 2300.0,
-    DOW: 46500.0,
-    VIX: 18.0,
+    NASDAQ100: 21000.0,
+    HANGSENG: 18500.0,
+    KOSPI: 2700.0,
+    DAX: 18500.0,
+    NIKKEI225: 38000.0,
   };
 
   let simulationTimer: NodeJS.Timeout | null = null;
@@ -4074,7 +4082,7 @@ export async function registerRoutes(
   function startSimulation() {
     if (simulationActive) return;
     simulationActive = true;
-    for (const symbol of ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX']) {
+    for (const symbol of ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225']) {
       const currentPrice = forexPrices[symbol].price;
       simulationAnchorPrices[symbol] = currentPrice > 0 ? currentPrice : DEFAULT_PRICES[symbol];
     }
@@ -4086,11 +4094,11 @@ export async function registerRoutes(
         return;
       }
       const now = Date.now();
-      for (const symbol of ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX']) {
+      for (const symbol of ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225']) {
         const prev = forexPrices[symbol];
         const currentPrice = prev.price > 0 ? prev.price : DEFAULT_PRICES[symbol];
         const anchor = simulationAnchorPrices[symbol] || currentPrice;
-        const vol = symbol === 'VIX' ? 0.0002 : 0.0001;
+        const vol = 0.0001;
         let delta = currentPrice * vol * (Math.random() - 0.5) * 2;
         const drift = (currentPrice - anchor) / anchor;
         delta -= drift * 0.05 * currentPrice;
@@ -4335,7 +4343,7 @@ export async function registerRoutes(
     const prices = [];
     let hasFallback = false;
 
-    for (const forexSymbol of ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX']) {
+    for (const forexSymbol of ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225']) {
       const data = getForexPrice(forexSymbol);
       if (data && data.price > 0) {
         const isStale = (now - data.updatedAt) > 60000;
@@ -4394,7 +4402,7 @@ export async function registerRoutes(
     const { symbol } = req.params;
     const upperSymbol = symbol.toUpperCase();
     
-    const VALID_FOREX = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
+    const VALID_FOREX = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
     if (!VALID_FOREX.includes(upperSymbol)) {
       return res.status(400).json({ error: "지원하지 않는 심볼입니다" });
     }
@@ -4426,21 +4434,31 @@ export async function registerRoutes(
   });
 
   // 캔들 데이터 조회 API (차트용) - WebSocket 틱 데이터에서 서버 자체 생성
-  app.get("/api/market/candles/:symbol", (req, res) => {
+  app.get("/api/market/candles/:symbol", async (req, res) => {
     const { symbol } = req.params;
     const upperSymbol = symbol.toUpperCase();
-    const duration = parseInt(req.query.duration as string) || 120;
+    const duration = parseInt(req.query.duration as string) || 180;
     
-    const VALID_FOREX = ['SP500', 'CRUDE', 'GOLD', 'DOW', 'VIX'];
-    if (!VALID_FOREX.includes(upperSymbol)) {
+    const VALID_FOREX = ['NASDAQ100', 'SP500', 'HANGSENG', 'KOSPI', 'DAX', 'NIKKEI225'];
+    const HISTORICAL_FOREX = ['CRUDE', 'GOLD', 'DOW', 'VIX'];
+    if (!VALID_FOREX.includes(upperSymbol) && !(duration === 120 && HISTORICAL_FOREX.includes(upperSymbol))) {
       return res.status(400).json({ error: "지원하지 않는 심볼입니다" });
     }
 
-    const validDurations = [120];
-    const dur = validDurations.includes(duration) ? duration : 120;
+    // Keep 120-second reads for historical charts, but never offer it for new bets.
+    const validDurations = [120, 180, 300];
+    const dur = validDurations.includes(duration) ? duration : 180;
 
     const ticker = FOREX_TO_FINNHUB[upperSymbol];
-    const candles = candleStore[upperSymbol]?.[dur] || [];
+    const candles = dur === 120 && HISTORICAL_FOREX.includes(upperSymbol)
+      ? (await storage.getForexCandles(upperSymbol, dur, MAX_CANDLES)).map(c => ({
+          time: c.time,
+          open: parseFloat(c.open),
+          high: parseFloat(c.high),
+          low: parseFloat(c.low),
+          close: parseFloat(c.close),
+        }))
+      : candleStore[upperSymbol]?.[dur] || [];
     
     res.json({ candles, ticker, symbol: upperSymbol });
   });

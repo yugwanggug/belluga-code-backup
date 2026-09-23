@@ -43,11 +43,7 @@ export function Navbar({ onSelectGame, selectedGameId }: NavbarProps) {
     <header className="flex h-14 lg:h-16 items-center border-b border-border bg-card px-2 sm:px-3 lg:px-6 overflow-hidden">
       <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-6 flex-1 min-w-0">
         <Link href="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
-          <img
-            src="/vora-logo.png"
-            alt="VORA Markets"
-            className="h-8 sm:h-10 w-auto max-w-[105px] sm:max-w-[135px] lg:max-w-none object-contain"
-          />
+          <img src="/multibank-group-logo.png" alt="MultiBank Group" className="h-5 w-auto object-contain sm:h-6" />
         </Link>
         
         {/* Mobile: Current game dropdown */}
