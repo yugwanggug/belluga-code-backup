@@ -32,7 +32,7 @@ interface BettingFormProps {
   currentPrice: number;
   game: Game;
   balance?: string;
-  onBet: (direction: 'long' | 'short', amount: number) => void;
+  onBet: (direction: 'long' | 'short', amount: number) => Promise<boolean>;
   isBetting?: boolean;
   userBets?: UserBet[];
   allPrices?: Record<string, number>;
@@ -181,14 +181,6 @@ const generateAllPastResults = (gameId: string, duration: number): GameResult[] 
   return results;
 };
 
-interface BetConfirmation {
-  show: boolean;
-  direction: 'long' | 'short';
-  amount: number;
-  price: number;
-  round: number;
-}
-
 interface TimeAlert {
   show: boolean;
   message: string;
@@ -226,9 +218,9 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
   const [currentRound, setCurrentRound] = useState(calculateRoundNumber(game.duration));
   const [timeRemaining, setTimeRemaining] = useState(getRoundTimeRemaining(game.duration));
   const [gameResults, setGameResults] = useState<GameResult[]>([]);
-  const [betConfirmation, setBetConfirmation] = useState<BetConfirmation>({ show: false, direction: 'long', amount: 0, price: 0, round: 0 });
-  // justPlacedBet: 베팅 확인 즉시 대기 화면을 보여주기 위한 로컬 상태 (API 응답 전까지 유지)
+  // Show the waiting state immediately, then clear it if the order fails.
   const [justPlacedBet, setJustPlacedBet] = useState<{ direction: 'long' | 'short'; round: number } | null>(null);
+  const placingBetRef = useRef(false);
   const [timeAlert, setTimeAlert] = useState<TimeAlert>({ show: false, message: '' });
   // flashKey가 바뀔 때마다 CSS 애니메이션이 새로 시작됨 (JS 타이머 불필요)
   const [flashKey, setFlashKey] = useState<number>(0);
@@ -533,7 +525,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
 
   // Check if user already has a pending bet for the current round
   // Uses two methods to be robust against timing/cache issues:
-  // 1. justPlacedBet: set immediately upon confirmation (no API delay)
+  // 1. justPlacedBet: set immediately upon clicking (no API delay)
   // 2. userBets check: looks for pending bet created in current round's time window (no roundNumber mismatch)
   const pendingBetFromApi = userBets.find(bet =>
     bet.outcome === 'pending' &&
@@ -574,18 +566,26 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
     return true;
   };
 
-  const handleBetClick = (direction: 'long' | 'short') => {
-    if (validateBet(direction)) {
-      const numAmount = parseFloat(amount);
-      
-      setBetConfirmation({
-        show: true,
-        direction,
-        amount: numAmount,
-        price: currentPrice,
-        round: currentRound,
-      });
+  const placeBet = async (direction: 'long' | 'short', numAmount: number) => {
+    if (placingBetRef.current || isBetting) return;
+    placingBetRef.current = true;
+    setJustPlacedBet({ direction, round: currentRound });
+    try {
+      if (await onBet(direction, numAmount)) {
+        setAmount("");
+      } else {
+        setJustPlacedBet(null);
+      }
+    } catch {
+      setJustPlacedBet(null);
+    } finally {
+      placingBetRef.current = false;
     }
+  };
+
+  const handleBetClick = (direction: 'long' | 'short') => {
+    if (placingBetRef.current || isBetting || !validateBet(direction)) return;
+    void placeBet(direction, parseFloat(amount));
   };
 
   const [maxExecutionAlert, setMaxExecutionAlert] = useState(false);
@@ -605,13 +605,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
     }
     const maxAmount = Math.floor(availableBalance);
     setAmount(maxAmount.toString());
-    setBetConfirmation({
-      show: true,
-      direction,
-      amount: maxAmount,
-      price: currentPrice,
-      round: currentRound,
-    });
+    void placeBet(direction, maxAmount);
   };
 
   const handleMaxFillClick = () => {
@@ -620,15 +614,6 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
       return;
     }
     setAmount(Math.floor(availableBalance).toString());
-  };
-
-  const confirmBet = () => {
-    if (isBetting) return;
-    // 즉시 대기 화면 표시 (API 응답 전에도)
-    setJustPlacedBet({ direction: betConfirmation.direction, round: betConfirmation.round });
-    onBet(betConfirmation.direction, betConfirmation.amount);
-    setBetConfirmation(prev => ({ ...prev, show: false }));
-    setAmount("");
   };
 
   const handleAmountFocus = () => {
@@ -757,7 +742,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
         ) : (
           <>
             <div className="space-y-2">
-              <label className="text-xs text-muted-foreground">주문금액 (원)</label>
+              <label className="text-xs text-muted-foreground">주문금액 (KRW)</label>
               <div className="relative">
                 <Input 
                   type="text"
@@ -774,7 +759,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
                   data-testid="input-bet-amount"
                   placeholder="금액 입력"
                 />
-                <span className="absolute right-3 top-2.5 lg:top-3.5 text-sm text-muted-foreground">원</span>
+                <span className="absolute right-3 top-2.5 lg:top-3.5 text-sm text-muted-foreground">KRW</span>
               </div>
             </div>
 
@@ -795,7 +780,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
               <div className="flex gap-2">
                 <Button 
                   onClick={() => handleBetClick('long')}
-                  disabled={isBettingLocked}
+                  disabled={isBettingLocked || isBetting}
                   className={cn(
                     "h-11 lg:h-14 text-sm lg:text-base font-bold text-white flex items-center justify-center gap-1.5 flex-1",
                     isBettingLocked 
@@ -805,11 +790,11 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
                   data-testid="button-long"
                 >
                   <TrendingUp className="w-4 h-4 shrink-0" />
-                  매수
+                  Buy
                 </Button>
                 <Button 
                   onClick={() => handleBetClick('short')}
-                  disabled={isBettingLocked}
+                  disabled={isBettingLocked || isBetting}
                   className={cn(
                     "h-11 lg:h-14 text-sm lg:text-base font-bold text-white flex items-center justify-center gap-1.5 flex-1",
                     isBettingLocked 
@@ -819,7 +804,7 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
                   data-testid="button-short"
                 >
                   <TrendingDown className="w-4 h-4 shrink-0" />
-                  매도
+                  Sell
                 </Button>
               </div>
             </div>
@@ -873,70 +858,6 @@ export function BettingForm({ currentPrice, game, balance, onBet, isBetting = fa
           )}
         </div>
       </div>
-
-      {/* Bet Confirmation Dialog */}
-      <Dialog open={betConfirmation.show} onOpenChange={(open) => setBetConfirmation(prev => ({ ...prev, show: open }))}>
-        <DialogContent className="bg-card border-border w-[calc(100vw-2rem)] max-w-sm">
-          <DialogHeader>
-            <DialogTitle className="flex items-center justify-center gap-2 text-center">
-              <AlertCircle className={cn(
-                "w-8 h-8",
-                betConfirmation.direction === 'long' ? "text-up" : "text-down"
-              )} />
-            </DialogTitle>
-          </DialogHeader>
-          <div className="text-center space-y-4 py-4">
-            <div className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-lg text-lg font-bold",
-              betConfirmation.direction === 'long' ? "bg-up/20 text-up" : "bg-down/20 text-down"
-            )}>
-              {betConfirmation.direction === 'long' ? (
-                <TrendingUp className="w-5 h-5" />
-              ) : (
-                <TrendingDown className="w-5 h-5" />
-              )}
-              {betConfirmation.direction === 'long' ? '매수' : '매도'}
-            </div>
-            
-            <div className="space-y-2">
-              <p className="text-base text-foreground font-medium">
-                주문하시겠습니까?
-              </p>
-            </div>
-            
-            <div className="bg-muted/30 rounded-lg p-3 space-y-1 text-sm">
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">종목</span>
-                <span className="text-foreground font-medium">{game.label}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">회차</span>
-                <span className="text-primary font-bold">#{betConfirmation.round}회차 {new Date().getHours().toString().padStart(2, '0')}:{new Date().getMinutes().toString().padStart(2, '0')}</span>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <Button 
-                onClick={() => setBetConfirmation(prev => ({ ...prev, show: false }))}
-                variant="outline"
-                className="w-full"
-              >
-                취소
-              </Button>
-              <Button 
-                onClick={confirmBet}
-                disabled={isBetting}
-                className={cn(
-                  "w-full text-white",
-                  betConfirmation.direction === 'long' ? "bg-up hover:bg-up/90" : "bg-down hover:bg-down/90"
-                )}
-              >
-                {isBetting ? "처리중..." : "확인"}
-              </Button>
-            </div>
-          </div>
-        </DialogContent>
-      </Dialog>
 
       {/* Time Alert Dialog */}
       <Dialog open={timeAlert.show} onOpenChange={(open) => setTimeAlert(prev => ({ ...prev, show: open }))}>

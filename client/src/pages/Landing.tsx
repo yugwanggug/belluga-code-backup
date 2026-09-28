@@ -1051,7 +1051,7 @@ export default function Landing() {
                       data-testid="button-register-hero"
                       onClick={() => setShowRegisterModal(true)}
                     >
-                      무료로 시작하기
+                      계정 생성
                     </Button>
                   </div>
                 </div>
@@ -1931,7 +1931,6 @@ export default function Landing() {
                     className="h-10 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 focus:border-[#8B5CF6]/50 text-sm"
                     data-testid="input-reg-signup-source"
                   />
-                  <p className="text-xs text-gray-500">총판 가입코드를 입력하면 해당 총판에 연결됩니다.</p>
                 </div>
 
                 <div className="pt-2 border-t border-gray-200">
@@ -2142,10 +2141,10 @@ export default function Landing() {
                 <h3 className="text-sm font-bold text-[#4F3CC9] mb-3">입금 진행 절차</h3>
                 <div className="space-y-3">
                   {[
-                    { step: '01', text: '인터넷뱅킹, 모바일뱅킹, 무통장 입금, ATM 등으로 송금 가능합니다. 입금 계좌는 수시로 변경될 수 있으니 이체 전 반드시 최신 계좌를 확인해 주세요.' },
+                    { step: '01', text: '인터넷뱅킹, 모바일뱅킹으로 송금 가능합니다. 입금 계좌는 수시로 변경될 수 있으니 이체 전 반드시 최신 계좌를 확인해 주세요.' },
                     { step: '02', text: '최소 입금 금액은 10,000원입니다. 금액을 잘못 입력하셨을 경우 정정 가능합니다.' },
-                    { step: '03', text: "아래 '보내시는 분'란에 실제 송금 통장의 입금주 성함을 정확히 입력해 주세요. 닉네임 또는 다른 이름 입력 시 자동 매칭이 불가합니다." },
-                    { step: '04', text: '입금 처리는 영업 시간(평일 오전 09:00 ~ 18:00) 내 순차적으로 진행됩니다. 입금신청 버튼 클릭 후 운영팀 확인을 거쳐 보유금액에 반영됩니다. 처리 완료 시 알림을 통해 안내드립니다.' },
+                    { step: '03', text: "아래 '보내시는 분'란에 실제 송금 통장의 예금주 성함을 정확히 입력해 주세요. 닉네임 또는 다른 이름 입력 시 자동 매칭이 불가합니다." },
+                    { step: '04', text: '입금 처리는 영업 시간(평일 오전 09:00 ~ 19:00) 내 순차적으로 진행됩니다. 입금신청 버튼 클릭 후 운영팀 확인을 거쳐 보유금액에 반영됩니다. 처리 완료 시 알림을 통해 안내드립니다.' },
                   ].map(({ step, text }) => (
                     <div key={step} className="flex gap-3">
                       <span className="shrink-0 w-8 h-8 rounded-full bg-green-500/20 border border-green-500/40 flex items-center justify-center text-green-400 text-xs font-bold">{step}</span>
@@ -2170,7 +2169,7 @@ export default function Landing() {
                           headers: { 'Content-Type': 'application/json' },
                           body: JSON.stringify({
                             title: '입금계좌 발급 요청',
-                            content: '입금에 사용할 계좌 발급을 요청합니다. 고객센터 답변으로 계좌 정보를 안내해 주세요.',
+                             content: '입금 전용 계좌 발급 요청드립니다.',
                           }),
                         });
                         if (!res.ok) {
@@ -2358,8 +2357,8 @@ export default function Landing() {
                 <h3 className="text-sm font-bold text-blue-400 mb-3">출금 진행 절차</h3>
                 <div className="space-y-3">
                   {[
-                    { step: '01', text: '출금 처리는 영업 시간(평일 오전 09:00 ~ 18:00) 내 순차적으로 진행됩니다. 신청 즉시 보유금액에서 우선 차감됩니다.' },
-                    { step: '02', text: '24시간 이상 지연 시, 등록된 출금 계좌 정보(은행명·계좌번호·예금주 성명)가 실제 계좌와 일치하는지 확인해 주세요.' },
+                    { step: '01', text: '출금 처리는 영업 시간(평일 오전 09:00 ~ 19:00) 내 순차적으로 진행됩니다. 신청 즉시 보유금액에서 우선 차감됩니다.' },
+                    { step: '02', text: '출금 지연 시, 등록된 출금 계좌 정보(은행명·계좌번호·예금주 성명)가 실제 계좌와 일치하는지 확인해 주세요.' },
                     { step: '03', text: '등록되지 않은 계좌로 출금을 원하실 경우 반드시 고객센터를 통해 사전에 변경 요청을 해주시기 바랍니다.' },
                     { step: '04', text: '출금신청 버튼 클릭 후 운영팀 검수를 거쳐 은행 이체가 진행됩니다. 처리 완료 시 알림을 통해 안내드립니다.' },
                   ].map(({ step, text }) => (
@@ -3387,7 +3386,7 @@ export default function Landing() {
             </AlertDialogTitle>
             <AlertDialogDescription className="text-center text-gray-600 leading-relaxed">
               회원가입이 완료되었습니다.<br />
-              <span className="font-semibold text-amber-600">관리자 승인 후 로그인이 가능합니다.</span><br />
+              <span className="font-semibold text-amber-600">승인 후 로그인이 가능합니다.</span><br />
               <span className="text-sm text-gray-500 mt-1 block">승인까지 잠시 기다려 주세요.</span>
             </AlertDialogDescription>
           </AlertDialogHeader>

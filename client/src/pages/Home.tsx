@@ -219,21 +219,27 @@ function HomeInner() {
     return prices;
   }, [marketData]);
 
-  const handleBet = (direction: 'long' | 'short', amount: number) => {
+  const handleBet = async (direction: 'long' | 'short', amount: number): Promise<boolean> => {
     if (!user) {
       toast.error("로그인이 필요합니다");
       setLocation("/login");
-      return;
+      return false;
     }
     
-    createBet.mutate({
-      symbol: selectedGame.symbol,
-      direction,
-      amount,
-      duration: selectedGame.duration,
-      strikePrice: currentMarket.price,
-      multiplier: 1.95,
-    });
+    try {
+      await createBet.mutateAsync({
+        symbol: selectedGame.symbol,
+        direction,
+        amount,
+        duration: selectedGame.duration,
+        strikePrice: currentMarket.price,
+        multiplier: 1.95,
+      });
+      return true;
+    } catch {
+      // The mutation shows the server's error; the form clears its pending state.
+      return false;
+    }
   };
 
   const handleBetExpire = (bet: any, currentPrice: number) => {

@@ -303,7 +303,7 @@ export async function registerRoutes(
       // Don't auto-login - user needs admin approval first
       res.json({
         success: true,
-        message: "회원가입이 완료되었습니다. 관리자 승인 후 로그인이 가능합니다.",
+        message: "회원가입이 완료되었습니다. 승인 후 로그인이 가능합니다.",
         pendingApproval: true,
       });
     } catch (error) {
@@ -345,7 +345,7 @@ export async function registerRoutes(
 
       // Check approval status first
       if (user.approvalStatus === 'pending') {
-        return res.status(403).json({ error: "가입 승인 대기중입니다. 관리자 승인 후 로그인이 가능합니다." });
+        return res.status(403).json({ error: "가입 승인 대기중입니다. 승인 후 로그인이 가능합니다." });
       }
 
       if (user.approvalStatus === 'rejected') {
@@ -4939,7 +4939,7 @@ export async function registerRoutes(
           name: inquiryUser?.name || inquiryUser?.username || String(req.session.userId),
         };
         if (title === "입금계좌 발급 요청" &&
-            content === "입금에 사용할 계좌 발급을 요청합니다. 고객센터 답변으로 계좌 정보를 안내해 주세요.") {
+            content === "입금 전용 계좌 발급 요청드립니다.") {
           notifyAccountIssuanceRequest(storage, requester).catch(() => {});
         } else {
           notifyNewInquiry(storage, { ...requester, title, content }).catch(() => {});
