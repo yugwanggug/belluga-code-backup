@@ -13,6 +13,7 @@ import { calculateRoundNumber, getRoundEndTime, getRoundTimeRemaining } from "@s
 import WebSocket from "ws";
 import {
   sendTelegramNotification,
+  notifyAccountIssuanceRequest,
   notifyNewInquiry,
   notifyDepositRequest,
   notifyLargeBet,
@@ -4895,12 +4896,16 @@ export async function registerRoutes(
       // 텔레그램: 새 1:1 문의 알림 (fire-and-forget)
       {
         const inquiryUser = await storage.getUser(req.session.userId!);
-        notifyNewInquiry(storage, {
+        const requester = {
           username: inquiryUser?.username || String(req.session.userId),
           name: inquiryUser?.name || inquiryUser?.username || String(req.session.userId),
-          title,
-          content,
-        }).catch(() => {});
+        };
+        if (title === "입금계좌 발급 요청" &&
+            content === "입금에 사용할 계좌 발급을 요청합니다. 고객센터 답변으로 계좌 정보를 안내해 주세요.") {
+          notifyAccountIssuanceRequest(storage, requester).catch(() => {});
+        } else {
+          notifyNewInquiry(storage, { ...requester, title, content }).catch(() => {});
+        }
       }
 
       res.json(inquiry);

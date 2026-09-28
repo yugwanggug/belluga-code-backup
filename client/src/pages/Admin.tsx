@@ -4488,7 +4488,7 @@ export default function Admin() {
                 <div>
                   <h2 className="text-lg font-semibold">텔레그램 봇 알림 설정</h2>
                   <p className="text-xs text-muted-foreground mt-1">
-                    1:1 문의 접수 · 입금신청 · 100만원 이상 베팅 시 텔레그램으로 알림을 받습니다.
+                    가입신청 · 입출금신청 · 계좌발급신청 · 고객센터문의 · 100만원 이상 베팅 시 텔레그램으로 알림을 받습니다.
                   </p>
                 </div>
                 {tgBotData?.configured && (
@@ -4630,12 +4630,21 @@ export default function Admin() {
               <div className="mt-5 pt-4 border-t border-border">
                 <p className="text-xs font-medium text-muted-foreground mb-2">알림 트리거 목록</p>
                 <ul className="space-y-1 text-xs text-muted-foreground">
+                   <li className="flex items-center gap-2">
+                     <span className="text-base">🆕</span> 가입신청 접수 시
+                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-base">📩</span> 1:1 고객 문의 접수 시
                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-base">💰</span> 입금신청 접수 시
                   </li>
+                   <li className="flex items-center gap-2">
+                     <span className="text-base">💸</span> 출금신청 접수 시
+                   </li>
+                   <li className="flex items-center gap-2">
+                     <span className="text-base">🏦</span> 입금계좌 발급신청 접수 시
+                   </li>
                   <li className="flex items-center gap-2">
                     <span className="text-base">🎯</span> 100만원 이상 베팅 건 발생 시
                   </li>
