@@ -3,6 +3,7 @@ import { useLocation } from "wouter";
 import { Navbar } from "@/components/layout/Navbar";
 import { Ticker } from "@/components/dashboard/Ticker";
 import { MarketOverview } from "@/components/dashboard/MarketOverview";
+import { TradingGameSelector } from "@/components/dashboard/TradingGameSelector";
 import { PriceChart } from "@/components/dashboard/PriceChart";
 import { BettingForm } from "@/components/dashboard/BettingForm";
 import { BetsPanel } from "@/components/dashboard/BetsPanel";
@@ -246,9 +247,12 @@ function HomeInner() {
     <div className="trade-shell dark flex h-screen flex-col bg-background text-foreground font-sans lg:overflow-hidden">
       <Navbar />
       <Ticker data={marketData} />
+      <div className="shrink-0 border-b border-border bg-card xl:hidden">
+        <TradingGameSelector game={selectedGame} onSelectGame={setSelectedGameId} />
+      </div>
       
       <main className="flex-1 flex flex-col lg:flex-row min-h-0 lg:overflow-hidden">
-        {/* Left: Game List - Hidden on mobile/tablet */}
+        {/* Left: Game List - compact selector is shown below xl */}
         <div className="hidden xl:flex flex-col border-r border-border">
            <MarketOverview 
              data={marketData} 

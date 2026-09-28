@@ -41,6 +41,7 @@ export function MarketOverview({ data, games, onSelectGame, selectedGameId }: Ma
               key={game.id}
               onClick={() => onSelectGame(game.id)}
               data-testid={`game-${game.id}`}
+              aria-label={`${FOREX_DISPLAY[game.symbol as ForexSymbol]?.name || game.symbol} ${game.duration / 60}분 거래 선택`}
               className={cn(
                 "flex w-full items-center px-4 h-[60px] shrink-0 text-sm transition-colors hover:bg-muted/30",
                 selectedGameId === game.id && "bg-muted/40 border-l-2 border-primary pl-[14px]"
@@ -50,8 +51,18 @@ export function MarketOverview({ data, games, onSelectGame, selectedGameId }: Ma
                 <SymbolIcon symbol={game.symbol} size={28} />
               </div>
               <div className="flex-1 min-w-0 flex flex-col items-start justify-center">
-                <span className="font-medium text-foreground whitespace-nowrap truncate w-full">
-                  {FOREX_DISPLAY[game.symbol as ForexSymbol]?.name || game.symbol}
+                <span className="flex w-full min-w-0 items-center gap-1">
+                  <span className="min-w-0 truncate font-medium text-foreground">
+                    {FOREX_DISPLAY[game.symbol as ForexSymbol]?.name || game.symbol}
+                  </span>
+                  <span className={cn(
+                    "shrink-0 rounded border px-1 py-0.5 text-[10px] font-bold leading-none",
+                    selectedGameId === game.id
+                      ? "border-primary/50 bg-primary/15 text-primary"
+                      : "border-border bg-muted/30 text-muted-foreground"
+                  )}>
+                    {game.duration / 60}분
+                  </span>
                 </span>
                 <span className="text-xs text-muted-foreground whitespace-nowrap truncate w-full">
                   {FOREX_DISPLAY[game.symbol as ForexSymbol]?.pair || market.name}

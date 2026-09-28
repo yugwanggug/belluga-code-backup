@@ -35,3 +35,9 @@ export const TRADING_GAMES = [
 ] as const;
 
 export type TradingGame = typeof TRADING_GAMES[number];
+
+export function getTradingGameId(symbol: ForexSymbol, duration: 180 | 300): string {
+  const game = TRADING_GAMES.find(g => g.symbol === symbol && g.duration === duration);
+  if (!game) throw new Error(`지원하지 않는 거래 종목/시간: ${symbol} ${duration}`);
+  return game.id;
+}
