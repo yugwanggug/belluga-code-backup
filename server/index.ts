@@ -118,11 +118,15 @@ app.use((req, res, next) => {
       console.error("Failed to connect to database. Server will start but may have issues.");
     }
 
-    console.log("Initializing database...");
-    try {
-      await initializeDatabase();
-    } catch (dbError) {
-      console.error("Database initialization failed, continuing anyway:", dbError instanceof Error ? dbError.message : dbError);
+    // Production deployments must not mutate existing accounts, balances, or
+    // schema on restart. Schema setup belongs to an explicit migration step.
+    if (process.env.NODE_ENV !== "production") {
+      console.log("Initializing database...");
+      try {
+        await initializeDatabase();
+      } catch (dbError) {
+        console.error("Database initialization failed, continuing anyway:", dbError instanceof Error ? dbError.message : dbError);
+      }
     }
 
     console.log("Registering routes...");
