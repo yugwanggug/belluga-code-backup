@@ -2523,6 +2523,34 @@ export default function Admin() {
     },
   });
 
+  const toggleTenfold = useMutation({
+    mutationFn: async ({ id, enabled }: { id: string; enabled: boolean }) => {
+      const res = await fetch(`/api/admin/users/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(enabled
+          ? { autoBetEnabled: true, autoBetMultiplier: 10 }
+          : { autoBetEnabled: false }),
+        credentials: "include",
+      });
+      if (!res.ok) throw new Error("10배 적용 설정을 저장하지 못했습니다");
+      return res.json() as Promise<{ success: boolean; user: AdminUser }>;
+    },
+    onSuccess: ({ user }, { id, enabled }) => {
+      queryClient.setQueryData<AdminUser[]>(["/api/admin/users"], previous =>
+        previous?.map(item => item.id === id
+          ? { ...item, autoBetEnabled: user.autoBetEnabled, autoBetMultiplier: user.autoBetMultiplier }
+          : item
+        )
+      );
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/users"] });
+      toast.success(enabled ? "10배 적용 ON" : "10배 적용 OFF");
+    },
+    onError: () => {
+      toast.error("10배 적용 설정을 저장하지 못했습니다");
+    },
+  });
+
   const deleteUser = useMutation({
     mutationFn: async (id: string) => {
       const res = await fetch(`/api/admin/users/${id}`, { method: "DELETE", credentials: "include" });
@@ -2936,10 +2964,6 @@ export default function Admin() {
 
   const toggleFreeze = (user: AdminUser) => {
     updateUser.mutate({ id: user.id, isActive: !user.isActive });
-  };
-
-  const toggleAutoBet = (user: AdminUser) => {
-    updateUser.mutate({ id: user.id, autoBetEnabled: !user.autoBetEnabled });
   };
 
   const toggleBettingBlock = (user: AdminUser) => {
@@ -3909,6 +3933,7 @@ export default function Admin() {
                       ))}
                       <th className="px-2 lg:px-3 py-2 whitespace-nowrap">최근로그인</th>
                       <th className="px-2 lg:px-3 py-2 whitespace-nowrap">가입일</th>
+                      <th className="px-2 lg:px-3 py-2 whitespace-nowrap">10배 적용</th>
                       <th className="px-2 lg:px-3 py-2 whitespace-nowrap text-right">관리</th>
                     </tr>
                   </thead>
@@ -4018,6 +4043,23 @@ export default function Admin() {
                         </td>
                         <td className="px-2 lg:px-3 py-1.5 lg:py-2 text-[10px] lg:text-xs text-muted-foreground whitespace-nowrap">
                           {formatDate(user.createdAt)}
+                        </td>
+                        <td className="px-2 lg:px-3 py-1.5 lg:py-2">
+                          <div className="flex items-center gap-2 whitespace-nowrap">
+                            <Switch
+                              checked={user.autoBetEnabled && user.autoBetMultiplier === 10}
+                              onCheckedChange={(enabled) => toggleTenfold.mutate({ id: user.id, enabled })}
+                              disabled={toggleTenfold.isPending}
+                              aria-label={`${user.username} 10배 적용`}
+                              data-testid={`toggle-tenfold-${user.id}`}
+                            />
+                            <span className={cn(
+                              "text-[10px] lg:text-xs font-semibold",
+                              user.autoBetEnabled && user.autoBetMultiplier === 10 ? "text-yellow-400" : "text-muted-foreground"
+                            )}>
+                              {user.autoBetEnabled && user.autoBetMultiplier === 10 ? "ON" : "OFF"}
+                            </span>
+                          </div>
                         </td>
                         <td className="px-2 lg:px-3 py-1.5 lg:py-2">
                           <div className="flex items-center justify-end gap-1">
