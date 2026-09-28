@@ -55,7 +55,7 @@ export const SESSION_SECRET = process.env.SESSION_SECRET || (() => { throw new E
 const sessionStore = new PgSessionStore({
   pool: sessionPool,
   tableName: 'user_sessions',
-  createTableIfMissing: true,
+  createTableIfMissing: process.env.NODE_ENV !== "production",
   pruneSessionInterval: 60 * 15,
 });
 
