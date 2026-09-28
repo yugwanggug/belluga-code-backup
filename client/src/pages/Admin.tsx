@@ -446,6 +446,24 @@ function AdminLogin() {
 }
 
 // Round Forced Directions Tab Component
+interface CurrentRoundBets {
+  dateKey: string;
+  roundNumber: number;
+  bets: {
+    id: number;
+    username: string;
+    name: string | null;
+    amount: string;
+    direction: string;
+  }[];
+}
+
+function formatRoundBetAmount(amount: string) {
+  const [integer, fraction] = amount.split('.');
+  const decimals = fraction?.replace(/0+$/, '');
+  return `${integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}${decimals ? `.${decimals}` : ''}원`;
+}
+
 function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => void }) {
   const [selectedSymbol, setSelectedSymbol] = useState<string>('SP500');
   const [selectedDuration, setSelectedDuration] = useState<number>(180);
@@ -537,6 +555,21 @@ function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => vo
     },
     refetchInterval: 5000,
   });
+
+  const {
+    data: currentRoundBets,
+    isPending: isLoadingRoundBets,
+    isError: isRoundBetsError,
+  } = useQuery<CurrentRoundBets>({
+    queryKey: ['/api/admin/round-bets', selectedSymbol, duration],
+    queryFn: async () => {
+      const res = await fetch(`/api/admin/round-bets?symbol=${encodeURIComponent(selectedSymbol)}&duration=${duration}`, { credentials: 'include' });
+      if (!res.ok) throw new Error('현재 회차 주문 현황을 불러오지 못했습니다');
+      return res.json();
+    },
+    refetchInterval: 3000,
+  });
+  const roundBetsAreCurrent = currentRoundBets?.dateKey === dateKey && currentRoundBets.roundNumber === currentRound;
 
   const currentGlobalKey = `${selectedSymbol}:${duration}`;
   const currentGlobalValue = globalForced[currentGlobalKey] || '';
@@ -827,6 +860,60 @@ function RoundForcedTab({ onRequestBulkDelete }: { onRequestBulkDelete: () => vo
           </div>
         </div>
       </div>
+
+      {/* Global Forced Settings - 전체 회차 자동 적용 */}
+      <section className="bg-card border border-border rounded-lg p-4 lg:p-6" aria-label="현재 회차 주문 현황">
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 className="font-medium text-sm lg:text-base">현재 회차 주문 현황</h3>
+            <p className="text-xs text-muted-foreground mt-1">
+              {selectedSymbol} · {duration / 60}분 · {currentRound}회차
+            </p>
+          </div>
+          {roundBetsAreCurrent && (
+            <span className="text-xs text-muted-foreground whitespace-nowrap">
+              {currentRoundBets.bets.length}건 · 3초마다 갱신
+            </span>
+          )}
+        </div>
+        {isRoundBetsError ? (
+          <p className="text-sm text-destructive py-4 text-center">주문 현황을 불러오지 못했습니다.</p>
+        ) : isLoadingRoundBets || !roundBetsAreCurrent ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">현재 회차 주문을 불러오는 중입니다.</p>
+        ) : currentRoundBets.bets.length === 0 ? (
+          <p className="text-sm text-muted-foreground py-4 text-center">현재 회차에 주문한 회원이 없습니다.</p>
+        ) : (
+          <div className="max-h-72 overflow-auto border border-border rounded-md">
+            <table className="w-full min-w-[360px] text-sm">
+              <thead className="bg-muted/40 text-muted-foreground sticky top-0">
+                <tr>
+                  <th className="px-3 py-2 text-left font-medium">회원</th>
+                  <th className="px-3 py-2 text-right font-medium">주문금액 (KRW)</th>
+                  <th className="px-3 py-2 text-center font-medium">방향</th>
+                </tr>
+              </thead>
+              <tbody>
+                {currentRoundBets.bets.map(bet => (
+                  <tr key={bet.id} className="border-t border-border/50">
+                    <td className="px-3 py-2">
+                      <span className="font-medium">{bet.username}</span>
+                      {bet.name && <span className="ml-2 text-xs text-muted-foreground">{bet.name}</span>}
+                    </td>
+                    <td className="px-3 py-2 text-right font-mono whitespace-nowrap">
+                      {formatRoundBetAmount(bet.amount)}
+                    </td>
+                    <td className="px-3 py-2 text-center">
+                      <span className={cn("font-semibold", bet.direction === 'long' ? "text-up" : "text-down")}>
+                        {bet.direction === 'long' ? '매수' : '매도'}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
 
       {/* Global Forced Settings - 전체 회차 자동 적용 */}
       <div className={cn(

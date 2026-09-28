@@ -1,6 +1,6 @@
 import { type User, type InsertUser, type Bet, type InsertBet, type Setting, type Message, type InsertMessage, type Affiliate, type InsertAffiliate, type AffiliateCommission, type AffiliateSettlement, type InsertAffiliateSettlement, type Announcement, type InsertAnnouncement, type BlockedIp, type InsertBlockedIp, type MaintenanceSymbol, type InsertMaintenanceSymbol, type TransactionRequest, type InsertTransactionRequest, type Inquiry, type InsertInquiry, type RoundResult, type InsertRoundResult, type LoginHistory, type InsertLoginHistory, type InquiryTemplate, type InsertInquiryTemplate, type RoundForcedDirection, type InsertRoundForcedDirection, type ForexCandle, type InsertForexCandle, type Branch, type InsertBranch, users, bets, settings, messages, affiliates, affiliateCommissions, affiliateSettlements, announcements, blockedIps, maintenanceSymbols, transactionRequests, inquiries, roundResults, loginHistory, inquiryTemplates, roundForcedDirections, forexCandles, branches } from "@shared/schema";
 import { db, pool } from "./db";
-import { eq, and, desc, lt, gt, sql, gte, inArray, ilike, or, ne } from "drizzle-orm";
+import { eq, and, desc, lt, gt, sql, gte, inArray, ilike, or, ne, isNull } from "drizzle-orm";
 
 export interface UserVolume {
   userId: string;
@@ -8,6 +8,14 @@ export interface UserVolume {
   name: string;
   volume: number;
   betCount: number;
+}
+
+export interface RoundBetWithUser {
+  id: number;
+  username: string;
+  name: string | null;
+  amount: string;
+  direction: string;
 }
 
 export interface SymbolVolume {
@@ -88,6 +96,7 @@ export interface IStorage {
   getActiveBets(userId: string): Promise<Bet[]>;
   getBet(id: number): Promise<Bet | undefined>;
   getUserBetForRound(userId: string, symbol: string, duration: number, roundNumber: number): Promise<Bet | undefined>;
+  getRoundBetsWithUsers(symbol: string, duration: number, roundNumber: number, dateKey: string, start: Date, end: Date): Promise<RoundBetWithUser[]>;
   createBet(bet: InsertBet): Promise<Bet>;
   settleBet(id: number, closePrice: string, outcome: 'win' | 'lose', payout: string): Promise<Bet>;
   getPaginatedBets(page: number, pageSize: number, search?: string): Promise<{ bets: (Bet & { username: string; name: string })[]; total: number; totalPages: number }>;
@@ -577,6 +586,27 @@ export class DatabaseStorage implements IStorage {
         sql`${bets.createdAt} < ${tomorrowStartUTC}`
       ));
     return bet || undefined;
+  }
+
+  async getRoundBetsWithUsers(symbol: string, duration: number, roundNumber: number, dateKey: string, start: Date, end: Date): Promise<RoundBetWithUser[]> {
+    return db.select({
+      id: bets.id,
+      username: users.username,
+      name: users.name,
+      amount: bets.amount,
+      direction: bets.direction,
+    }).from(bets)
+      .innerJoin(users, eq(bets.userId, users.id))
+      .where(and(
+        eq(bets.symbol, symbol),
+        eq(bets.duration, duration),
+        eq(bets.roundNumber, roundNumber),
+        or(
+          eq(bets.betDateKey, dateKey),
+          and(isNull(bets.betDateKey), gte(bets.createdAt, start), lt(bets.createdAt, end)),
+        ),
+      ))
+      .orderBy(desc(bets.createdAt));
   }
 
   async createBet(bet: InsertBet): Promise<Bet> {

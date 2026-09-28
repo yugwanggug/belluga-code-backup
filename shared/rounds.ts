@@ -12,6 +12,16 @@ export function calculateRoundNumber(durationSeconds: number): number {
   return roundNumber;
 }
 
+export function getCurrentKstRoundWindow(durationSeconds: number, now = new Date()) {
+  const kstNow = new Date(now.getTime() + 9 * 60 * 60 * 1000);
+  const dateKey = kstNow.toISOString().slice(0, 10);
+  const secondsSinceMidnight = kstNow.getUTCHours() * 3600 + kstNow.getUTCMinutes() * 60 + kstNow.getUTCSeconds();
+  const roundNumber = Math.floor(secondsSinceMidnight / durationSeconds) + 1;
+  const start = new Date(Date.parse(`${dateKey}T00:00:00+09:00`) + (roundNumber - 1) * durationSeconds * 1000);
+  const end = new Date(start.getTime() + durationSeconds * 1000);
+  return { dateKey, roundNumber, start, end };
+}
+
 export function getMaxRoundsPerDay(durationSeconds: number): number {
   return Math.floor(24 * 3600 / durationSeconds);
 }

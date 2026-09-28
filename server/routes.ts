@@ -9,7 +9,7 @@ import { Pool } from "pg";
 import { broadcastToAdmins, broadcastToUser, onlineUsers } from "./index";
 import { parse as parseCookie } from "cookie";
 import { unsign } from "cookie-signature";
-import { calculateRoundNumber, getRoundEndTime, getRoundTimeRemaining } from "@shared/rounds";
+import { calculateRoundNumber, getCurrentKstRoundWindow, getRoundEndTime, getRoundTimeRemaining } from "@shared/rounds";
 import WebSocket from "ws";
 import {
   sendTelegramNotification,
@@ -3190,6 +3190,25 @@ export async function registerRoutes(
   });
 
   // ==================== BETTING CONTROL (ADMIN) ====================
+
+  app.get("/api/admin/round-bets", requireAdmin, async (req, res) => {
+    const symbol = req.query.symbol;
+    const duration = Number(req.query.duration);
+    if (typeof symbol !== "string" ||
+        !["NASDAQ100", "SP500", "HANGSENG", "KOSPI", "DAX", "NIKKEI225"].includes(symbol) ||
+        ![180, 300].includes(duration)) {
+      return res.status(400).json({ error: "올바른 종목과 시간을 선택해주세요" });
+    }
+
+    try {
+      const { dateKey, roundNumber, start, end } = getCurrentKstRoundWindow(duration);
+      const bets = await storage.getRoundBetsWithUsers(symbol, duration, roundNumber, dateKey, start, end);
+      res.json({ dateKey, roundNumber, bets });
+    } catch (error) {
+      console.error("Failed to fetch current round bets:", error);
+      res.status(500).json({ error: "현재 회차 주문 현황을 불러오지 못했습니다" });
+    }
+  });
 
   // Get all live/pending bets with user info
   app.get("/api/admin/bets/live", requireAdmin, async (req, res) => {
