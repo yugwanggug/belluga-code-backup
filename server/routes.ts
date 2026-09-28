@@ -1,7 +1,7 @@
 import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { ADMIN_BULK_DELETE_TARGETS, storage, type AdminBulkDeleteTarget } from "./storage";
-import { insertBetSchema, loginSchema } from "@shared/schema";
+import { addressSchema, insertBetSchema, loginSchema } from "@shared/schema";
 import { z } from "zod";
 import session from "express-session";
 import pgSession from "connect-pg-simple";
@@ -249,6 +249,14 @@ export async function registerRoutes(
         return res.status(400).json({ error: "올바른 휴대폰 번호를 입력해주세요" });
       }
 
+      if (typeof region !== "string" || !region.trim()) {
+        return res.status(400).json({ error: "주소지를 입력해주세요" });
+      }
+      const parsedAddress = addressSchema.safeParse(region);
+      if (!parsedAddress.success) {
+        return res.status(400).json({ error: parsedAddress.error.issues[0].message });
+      }
+
       if (!bankName) {
         return res.status(400).json({ error: "은행을 선택해주세요" });
       }
@@ -273,7 +281,7 @@ export async function registerRoutes(
         name, 
         phone,
         birthDate,
-        region,
+        region: parsedAddress.data,
         branchCode: signupPath.branchCode,
         affiliateId: signupPath.affiliateId,
         bankName, 
@@ -1146,7 +1154,17 @@ export async function registerRoutes(
       if (phone !== undefined) updateData.phone = phone;
       if (birthDate !== undefined) updateData.birthDate = birthDate;
       if (residentNumber !== undefined) updateData.residentNumber = residentNumber;
-      if (region !== undefined) updateData.region = region;
+      if (region !== undefined) {
+        if (region === null || (typeof region === "string" && !region.trim())) {
+          updateData.region = null;
+        } else {
+          const parsedAddress = addressSchema.safeParse(region);
+          if (!parsedAddress.success) {
+            return res.status(400).json({ error: parsedAddress.error.issues[0].message });
+          }
+          updateData.region = parsedAddress.data;
+        }
+      }
       if (bankName !== undefined) updateData.bankName = bankName;
       if (accountHolder !== undefined) updateData.accountHolder = accountHolder;
       if (accountNumber !== undefined) updateData.accountNumber = accountNumber;

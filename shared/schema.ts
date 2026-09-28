@@ -56,7 +56,7 @@ export const users = pgTable("users", {
   phone: text("phone"),
   birthDate: text("birth_date"), // 생년월일 (YYYY-MM-DD)
   residentNumber: text("resident_number"), // 주민번호 전체 (레거시, 사용하지 않음)
-  region: text("region"), // 지역 (레거시, 사용하지 않음)
+  region: text("region"), // 주소지 (기존 region 컬럼을 유지하여 데이터 및 DB 구조 보존)
   bankName: text("bank_name"),
   accountHolder: text("account_holder"),
   accountNumber: text("account_number"),
@@ -103,12 +103,17 @@ export const loginSchema = z.object({
   password: z.string().min(4, "비밀번호는 4자 이상이어야 합니다"),
 });
 
+export const addressSchema = z.string().trim()
+  .min(1, "주소지를 입력해주세요")
+  .max(200, "주소지는 200자 이내로 입력해주세요");
+
 export const registerSchema = z.object({
   username: z.string().min(3, "아이디는 3자 이상이어야 합니다"),
   password: z.string().min(4, "비밀번호는 4자 이상이어야 합니다"),
   name: z.string().min(1, "이름을 입력해주세요"),
   phone: z.string().min(10, "올바른 휴대폰 번호를 입력해주세요"),
   birthDate: z.string().min(1, "생년월일을 선택해주세요"),
+  region: addressSchema,
   bankName: z.string().min(1, "은행을 선택해주세요"),
   accountHolder: z.string().min(1, "예금주를 입력해주세요"),
   accountNumber: z.string().min(1, "계좌번호를 입력해주세요"),

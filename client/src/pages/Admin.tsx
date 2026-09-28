@@ -6488,6 +6488,17 @@ export default function Admin() {
                   </div>
                 </div>
               </div>
+                <div className="space-y-1">
+                  <label htmlFor="admin-user-address" className="text-xs text-muted-foreground">주소지</label>
+                  <Input
+                    id="admin-user-address"
+                    value={editingUser.region || ''}
+                    onChange={(e) => setEditingUser(p => p ? { ...p, region: e.target.value } : null)}
+                    placeholder="등록된 주소지가 없습니다"
+                    maxLength={200}
+                    data-testid="input-admin-user-address"
+                  />
+                </div>
               <div className="space-y-1">
                 <label className="text-xs text-muted-foreground">은행</label>
                 <Select 

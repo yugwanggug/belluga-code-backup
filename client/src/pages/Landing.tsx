@@ -210,7 +210,7 @@ export default function Landing() {
   const [bankName, setBankName] = useState("");
   const [accountHolder, setAccountHolder] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
-  const [region, setRegion] = useState("");
+  const [address, setAddress] = useState("");
   const [branchCode, setBranchCode] = useState("");
   const [registerErrorMessage, setRegisterErrorMessage] = useState("");
   const [usernameChecked, setUsernameChecked] = useState(false);
@@ -556,6 +556,14 @@ export default function Landing() {
       setRegisterErrorMessage("생년월일을 6자리로 입력해주세요 (예: 901231)");
       return;
     }
+    if (!address.trim()) {
+      setRegisterErrorMessage("주소지를 입력해주세요");
+      return;
+    }
+    if (address.trim().length > 200) {
+      setRegisterErrorMessage("주소지는 200자 이내로 입력해주세요");
+      return;
+    }
     if (!bankName) {
       setRegisterErrorMessage("은행을 선택해주세요");
       return;
@@ -575,6 +583,7 @@ export default function Landing() {
       name, 
       phone,
       birthDate: regBirthDate,
+      region: address.trim(),
       branchCode,
       bankName, 
       accountHolder, 
@@ -590,7 +599,7 @@ export default function Landing() {
         setPhone("");
         setRegBirthDate("");
         setBirthDate(undefined);
-        setRegion("");
+        setAddress("");
         setBranchCode("");
         setBankName("");
         setAccountHolder("");
@@ -1895,6 +1904,22 @@ export default function Landing() {
                       required
                     />
                   </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label htmlFor="register-address" className="text-xs text-gray-600 font-medium">주소지</label>
+                  <Input
+                    id="register-address"
+                    type="text"
+                    autoComplete="street-address"
+                    value={address}
+                    onChange={(e) => setAddress(e.target.value)}
+                    placeholder="도로명 주소와 상세주소를 입력해주세요"
+                    maxLength={200}
+                    className="h-10 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 focus:border-[#8B5CF6]/50 text-sm"
+                    data-testid="input-reg-address"
+                    required
+                  />
                 </div>
 
                 <div className="space-y-1">

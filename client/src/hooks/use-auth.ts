@@ -64,6 +64,7 @@ export function useRegister() {
       name: string;
       phone: string;
       birthDate?: string;
+      region: string;
       branchCode?: string;
       bankName: string;
       accountHolder: string;
