@@ -2743,7 +2743,10 @@ export default function Admin() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
-      if (!res.ok) throw new Error("Failed to update affiliate");
+      if (!res.ok) {
+        const error = await res.json();
+        throw new Error(error.error || "총판 수정에 실패했습니다");
+      }
       return res.json();
     },
     onSuccess: () => {
@@ -2751,8 +2754,8 @@ export default function Admin() {
       setEditingAffiliate(null);
       toast.success("총판 정보가 수정되었습니다");
     },
-    onError: () => {
-      toast.error("수정에 실패했습니다");
+    onError: (error: Error) => {
+      toast.error(error.message);
     },
   });
 
@@ -4855,6 +4858,7 @@ export default function Admin() {
                               variant="ghost"
                               className="h-6 w-6 p-0"
                               onClick={() => copyToClipboard(affiliate.referralCode)}
+                              title="가입코드 복사"
                             >
                               <Copy className="w-3 h-3" />
                             </Button>
@@ -4862,7 +4866,18 @@ export default function Admin() {
                               size="sm"
                               variant="ghost"
                               className="h-6 w-6 p-0"
+                              onClick={() => setEditingAffiliate(affiliate)}
+                              title="가입코드 직접 수정"
+                              aria-label={`${affiliate.displayName} 가입코드 수정`}
+                            >
+                              <Edit2 className="w-3 h-3" />
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-6 w-6 p-0"
                               onClick={() => regenerateReferralCode.mutate(affiliate.id)}
+                              title="가입코드 무작위 재생성"
                             >
                               <RefreshCw className="w-3 h-3" />
                             </Button>
@@ -7452,6 +7467,17 @@ export default function Admin() {
                 </div>
               </div>
               <div className="space-y-1">
+                <label className="text-xs text-muted-foreground">가입코드</label>
+                <Input
+                  value={editingAffiliate.referralCode}
+                  onChange={(e) => setEditingAffiliate(p => p ? { ...p, referralCode: e.target.value } : null)}
+                  maxLength={32}
+                  placeholder="회원가입의 가입경로에 입력할 코드"
+                  data-testid="input-affiliate-referral-code"
+                />
+                <p className="text-xs text-muted-foreground">변경 후 이전 코드는 새 회원가입에 사용할 수 없습니다. 기존 회원 연결은 유지됩니다.</p>
+              </div>
+              <div className="space-y-1">
                 <label className="text-xs text-muted-foreground">수수료율 (%)</label>
                 <Input
                   type="number"
@@ -7470,9 +7496,10 @@ export default function Admin() {
                     password: editingAffiliate.password,
                     displayName: editingAffiliate.displayName,
                     phone: editingAffiliate.phone,
+                    referralCode: editingAffiliate.referralCode,
                     commissionRate: editingAffiliate.commissionRate,
                   })} 
-                  disabled={updateAffiliate.isPending}
+                  disabled={updateAffiliate.isPending || !editingAffiliate.referralCode.trim()}
                 >
                   {updateAffiliate.isPending ? '저장 중...' : '저장'}
                 </Button>

@@ -1902,10 +1902,11 @@ export default function Landing() {
                   <Input
                     value={branchCode}
                     onChange={(e) => setBranchCode(e.target.value)}
-                    placeholder="가입하게 된 경로를 입력해주세요"
+                    placeholder="가입코드 또는 가입하게 된 경로"
                     className="h-10 bg-gray-50 border-gray-200 text-gray-900 placeholder:text-gray-500 focus:border-[#8B5CF6]/50 text-sm"
                     data-testid="input-reg-signup-source"
                   />
+                  <p className="text-xs text-gray-500">총판 가입코드를 입력하면 해당 총판에 연결됩니다.</p>
                 </div>
 
                 <div className="pt-2 border-t border-gray-200">

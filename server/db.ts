@@ -148,6 +148,23 @@ export async function initializeDatabase(): Promise<void> {
     console.log('Messages table ready');
 
     await client.query(`
+      CREATE TABLE IF NOT EXISTS affiliates (
+        id VARCHAR PRIMARY KEY DEFAULT gen_random_uuid(),
+        username TEXT NOT NULL UNIQUE,
+        password TEXT NOT NULL,
+        display_name TEXT NOT NULL,
+        phone TEXT,
+        referral_code TEXT NOT NULL UNIQUE,
+        commission_rate DECIMAL(5, 2) NOT NULL DEFAULT '5.00',
+        total_commission DECIMAL(20, 0) NOT NULL DEFAULT '0',
+        pending_commission DECIMAL(20, 0) NOT NULL DEFAULT '0',
+        is_active BOOLEAN NOT NULL DEFAULT true,
+        created_at TIMESTAMP NOT NULL DEFAULT NOW()
+      )
+    `);
+    console.log('Affiliates table ready');
+
+    await client.query(`
       CREATE TABLE IF NOT EXISTS affiliate_settlements (
         id SERIAL PRIMARY KEY,
         affiliate_id VARCHAR NOT NULL,

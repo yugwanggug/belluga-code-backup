@@ -92,6 +92,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
   birthDate: true,
   region: true,
   branchCode: true,
+  affiliateId: true,
   bankName: true,
   accountHolder: true,
   accountNumber: true,

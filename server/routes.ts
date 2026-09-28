@@ -20,6 +20,7 @@ import {
   notifyNewUserRegister,
   notifyWithdrawalRequest,
 } from "./telegramBot";
+import { normalizeReferralCode, resolveSignupPath } from "./affiliateReferral";
 import { pushDbToGithub } from "./githubDbSync";
 import { ADMIN_CREDENTIALS } from "./db";
 import { databasePoolConfig } from "./database-config";
@@ -265,6 +266,7 @@ export async function registerRoutes(
         return res.status(400).json({ error: "이미 사용 중인 아이디입니다" });
       }
 
+      const signupPath = await resolveSignupPath(storage, branchCode);
       const user = await storage.createUser({ 
         username, 
         password, 
@@ -272,7 +274,8 @@ export async function registerRoutes(
         phone,
         birthDate,
         region,
-        branchCode,
+        branchCode: signupPath.branchCode,
+        affiliateId: signupPath.affiliateId,
         bankName, 
         accountHolder, 
         accountNumber 
@@ -2634,7 +2637,10 @@ export async function registerRoutes(
   app.patch("/api/admin/affiliates/:id", requireAdmin, async (req, res) => {
     try {
       const { id } = req.params;
-      const { username, password, displayName, phone, commissionRate, isActive } = req.body;
+      const { username, password, displayName, phone, commissionRate, isActive, referralCode } = req.body;
+      if (!await storage.getAffiliate(id)) {
+        return res.status(404).json({ error: "총판을 찾을 수 없습니다" });
+      }
 
       const updateData: any = {};
       if (username !== undefined) updateData.username = username;
@@ -2643,10 +2649,24 @@ export async function registerRoutes(
       if (phone !== undefined) updateData.phone = phone;
       if (commissionRate !== undefined) updateData.commissionRate = commissionRate.toString();
       if (isActive !== undefined) updateData.isActive = isActive;
+      if (referralCode !== undefined) {
+        const code = normalizeReferralCode(referralCode);
+        if (!code) {
+          return res.status(400).json({ error: "가입코드는 1~32자로 입력해주세요" });
+        }
+        const existing = await storage.getAffiliateByReferralCode(code);
+        if (existing && existing.id !== id) {
+          return res.status(409).json({ error: "이미 사용 중인 가입코드입니다" });
+        }
+        updateData.referralCode = code;
+      }
 
       const updated = await storage.updateAffiliate(id, updateData);
       res.json({ success: true, affiliate: updated });
-    } catch (error) {
+    } catch (error: any) {
+      if (error?.code === "23505") {
+        return res.status(409).json({ error: "이미 사용 중인 아이디 또는 가입코드입니다" });
+      }
       res.status(500).json({ error: "총판 수정에 실패했습니다" });
     }
   });
@@ -3647,7 +3667,7 @@ export async function registerRoutes(
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text: `✅ <b>[RD-INDEX 테스트 알림]</b>\n텔레그램 봇이 정상적으로 연결되었습니다.\n🕐 ${new Date(Date.now() + 9 * 3600000).toISOString().replace("T", " ").substring(0, 16)} (KST)`,
+          text: `✅ <b>[MultiBank 테스트 알림]</b>\n텔레그램 봇이 정상적으로 연결되었습니다.\n🕐 ${new Date(Date.now() + 9 * 3600000).toISOString().replace("T", " ").substring(0, 16)} (KST)`,
           parse_mode: "HTML",
         }),
       });
