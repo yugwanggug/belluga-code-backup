@@ -44,6 +44,10 @@ const KOREAN_BANKS = [
   "산림조합", "저축은행",
 ];
 
+const SIGNUP_BANKS = KOREAN_BANKS.filter(
+  bank => !["카카오뱅크", "케이뱅크", "토스뱅크"].includes(bank),
+);
+
 const KOREAN_REGIONS = [
   "서울특별시", "부산광역시", "대구광역시", "인천광역시", "광주광역시",
   "대전광역시", "울산광역시", "세종특별자치시", "경기도", "강원도",
@@ -1944,7 +1948,7 @@ export default function Landing() {
                           <SelectValue placeholder="은행을 선택하세요" />
                         </SelectTrigger>
                         <SelectContent className="bg-white border-gray-200 max-h-60 overflow-y-auto">
-                          {KOREAN_BANKS.map((bank) => (
+                          {SIGNUP_BANKS.map((bank) => (
                             <SelectItem key={bank} value={bank} className="text-gray-900 hover:bg-gray-100">
                               {bank}
                             </SelectItem>
