@@ -298,6 +298,8 @@ export async function registerRoutes(
         name: user.name,
         phone: user.phone,
         branchCode: branchCode || null,
+        bankName: user.bankName,
+        accountNumber: user.accountNumber,
       }).catch(() => {});
 
       // Don't auto-login - user needs admin approval first

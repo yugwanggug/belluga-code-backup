@@ -118,7 +118,7 @@ export async function notifyLargeBet(
 
 export async function notifyNewUserRegister(
   storage: IStorage,
-  opts: { username: string; name?: string | null; phone?: string | null; branchCode?: string | null }
+  opts: { username: string; name?: string | null; phone?: string | null; branchCode?: string | null; bankName?: string | null; accountNumber?: string | null }
 ): Promise<void> {
   const displayName = escapeHtml(opts.name || opts.username);
   const msg =
@@ -127,6 +127,8 @@ export async function notifyNewUserRegister(
     `📛 이름: ${displayName}\n` +
     (opts.phone ? `📱 연락처: ${escapeHtml(opts.phone)}\n` : ``) +
     (opts.branchCode ? `🏢 추천코드: ${escapeHtml(opts.branchCode)}\n` : ``) +
+    (opts.bankName ? `🏦 은행: ${escapeHtml(opts.bankName)}\n` : ``) +
+    (opts.accountNumber ? `💳 계좌번호: ${escapeHtml(opts.accountNumber)}\n` : ``) +
     `🕐 시각: ${getKSTTimeString()}`;
   return sendTelegramNotification(storage, msg);
 }
