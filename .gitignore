@@ -9,3 +9,19 @@ vite.config.ts.*
 .env
 .env.*
 !.env.example
+# Code-only disaster-recovery export: keep sensitive data out of Git.
+.local/
+.agents/
+backups/
+uploads/
+attached_assets/
+screenshots/
+db-seed.sql
+잔고보정_*.md
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+*.pem
+*.key
+*.age
