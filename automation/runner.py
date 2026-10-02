@@ -107,6 +107,7 @@ def git_backup(config, work):
         if encrypted.exists() and any(encrypted.iterdir()):
             raise RuntimeError("Unknown encrypted code repository")
         command([restic, "-r", str(encrypted), "init", "--repository-version", "2"])
+    command([restic, "-r", str(encrypted), "unlock"])
     raw = command([restic, "-r", str(encrypted), "backup", "--json",
                    "--tag", "code-only", str(code)])
     summaries = [json.loads(line) for line in raw.splitlines() if line.startswith("{")]
@@ -125,7 +126,7 @@ def git_backup(config, work):
     )
     automation = repo / "automation"
     automation.mkdir(exist_ok=True)
-    for name in ("runner.py", "remote_backup.py", "snapshot_helpers.py", "watchdog.mjs", "RECOVERY.md"):
+    for name in ("runner.py", "remote_backup.py", "snapshot_helpers.py", "watchdog.mjs", "install.py", "RECOVERY.md"):
         shutil.copyfile(BASE / name, automation / name)
     command(["git", "add", "--", "runtime-restic", "README.md", "automation"])
     command(["git", "commit", "-m", "Encrypted VPS code backup " +
@@ -145,6 +146,7 @@ def r2_backup(config, work):
     # Accept future legitimate builds on the same verified server, not one frozen hash.
     target["verified_execution_hashes"] = hashes
     payload = {"target": target, "credentials": config["credentials"],
+               "require_existing_repository": True,
                "restic_release": config["restic_release"],
                "recovery_document": (BASE / "RECOVERY.md").read_text()}
     code = (BASE / "snapshot_helpers.py").read_text() + "\n" + (BASE / "remote_backup.py").read_text()

@@ -52,6 +52,13 @@ export class BackupState {
     this.queue = promise.catch(() => {});
     return promise;
   }
+  async alarm() {
+    // Independent of the VPS and account-level Cron Trigger quota.
+    // Re-arm first so a later HTTP/API failure cannot stop external monitoring.
+    await this.ctx.storage.setAlarm(Date.now() + 60000);
+    await this.ctx.storage.put("last_alarm_tick", Date.now());
+    await this.fetch(new Request("https://internal/check", { method: "POST" }));
+  }
   async send(text) {
     try {
       if (!this.env.BACKUP_TELEGRAM_BOT_TOKEN || !this.env.BACKUP_TELEGRAM_CHAT_ID) return false;
@@ -86,6 +93,9 @@ export class BackupState {
       if (!config) {
         config = { enabledSince: now, scanCursor: latestSlot(now) };
         await this.ctx.storage.put("config", config);
+      }
+      if (!await this.ctx.storage.getAlarm()) {
+        await this.ctx.storage.setAlarm(now + 60000);
       }
       return Response.json({ activated: true, ...config });
     }
@@ -152,6 +162,8 @@ export class BackupState {
       const config = await this.ctx.storage.get("config");
       const runs = await this.ctx.storage.list({ prefix: "slot:", reverse: true, limit: 4 });
       return Response.json({ active: Boolean(config), deadlineMinutes: 30,
+        nextExternalCheck: await this.ctx.storage.getAlarm(),
+        lastExternalCheck: await this.ctx.storage.get("last_alarm_tick") || null,
         recentRuns: [...runs.values()] });
     }
     return new Response("Not found", { status: 404 });

@@ -115,9 +115,14 @@ def main():
             # Never leak credential-bearing error messages or source filenames.
             raise RuntimeError(f"Restic {args[0]} failed (exit {proc.returncode})")
         return proc
-    # Init cannot overwrite an existing repository. Never unlock/prune other backups.
+    # Only this verified target's stale locks; never --remove-all or another repo.
+    if INPUT.get("require_existing_repository"):
+        restic(["unlock"])
+    # Init cannot overwrite an existing repository; scheduled jobs never initialize.
     probe = restic(["snapshots", "--json"], check=False)
     if probe.returncode:
+        if INPUT.get("require_existing_repository"):
+            raise RuntimeError("Existing encrypted backup repository is unavailable")
         restic(["init", "--repository-version", "2"])
     emit("private_encrypted_repository_ready")
 
