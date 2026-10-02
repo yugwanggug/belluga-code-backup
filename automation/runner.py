@@ -32,6 +32,7 @@ def report(config, path, data):
                 data=json.dumps(data).encode(), headers={
                     "Authorization": "Bearer " + config["report_token"],
                     "Content-Type": "application/json",
+                     "User-Agent": "multibank-backup/1.0",
                 })
             with urllib.request.urlopen(request, timeout=15) as response:
                 return json.load(response)
