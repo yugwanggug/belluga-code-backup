@@ -18,15 +18,17 @@ def terminate_group(pid):
         pass
 
 
-def run_bounded(args, timeout=180, **kwargs):
+def run_bounded(args, timeout=180, input=None, **kwargs):
     if DISK_ABORT.is_set():
         raise RuntimeError("Backup cancelled to preserve production disk headroom")
+    if input is not None:
+        kwargs["stdin"] = subprocess.PIPE
     child = subprocess.Popen(args, start_new_session=True, **kwargs)
     with ACTIVE_LOCK:
         ACTIVE_GROUPS.add(child.pid)
     try:
         try:
-            stdout, stderr = child.communicate(timeout=timeout)
+            stdout, stderr = child.communicate(input=input, timeout=timeout)
         except subprocess.TimeoutExpired:
             terminate_group(child.pid)
             try:
