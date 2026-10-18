@@ -129,7 +129,9 @@ def main():
     tables = make_consistent_dump(target["database"], metadata)
     with (metadata / "postgres-roles.sql").open("wb") as output:
         proc = run_bounded(
-            ["runuser", "-u", "postgres", "--", "pg_dumpall", "--globals-only"],
+            ["runuser", "-u", "postgres", "--", "psql", "-X", "-qAt", "-d", target["database"],
+             "-c", "SELECT format('CREATE ROLE %I WITH LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE "
+             "NOREPLICATION PASSWORD %L;',rolname,rolpassword) FROM pg_authid WHERE rolname='vora_app'"],
             stdout=output, stderr=subprocess.DEVNULL,
             timeout=60,
         )
@@ -152,8 +154,7 @@ def main():
     emit("consistent_database_dump_ready", tables=tables,
          dump_bytes=(metadata / "database.dump").stat().st_size)
 
-    paths = [str(app), str(metadata), "/etc/nginx", "/etc/letsencrypt",
-             "/etc/postgresql/16/main", "/etc/systemd/system/" + target["service_unit"]]
+    paths = [str(app), str(metadata), *target["restoration_paths"]]
     if not all(Path(path).exists() for path in paths):
         raise RuntimeError("Required restoration configuration is missing")
     timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
