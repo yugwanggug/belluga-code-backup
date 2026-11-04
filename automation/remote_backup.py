@@ -49,6 +49,9 @@ def main():
     for relative, expected in target["verified_execution_hashes"].items():
         if file_sha256(app / relative) != expected:
             raise RuntimeError("Deployed build changed; no backup was started")
+    paths = [str(app), *target["restoration_paths"]]
+    if not all(Path(path).exists() for path in paths):
+        raise RuntimeError("Required restoration configuration is missing")
     disk = shutil.disk_usage("/var/tmp")
     size_query = subprocess.run(
         ["runuser", "-u", "postgres", "--", "psql", "-X", "-qAt", "-d", target["database"],
@@ -154,9 +157,7 @@ def main():
     emit("consistent_database_dump_ready", tables=tables,
          dump_bytes=(metadata / "database.dump").stat().st_size)
 
-    paths = [str(app), str(metadata), *target["restoration_paths"]]
-    if not all(Path(path).exists() for path in paths):
-        raise RuntimeError("Required restoration configuration is missing")
+    paths.insert(1, str(metadata))
     timestamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     backup = restic([
         "backup", "--json", "--tag", "multibank-production",

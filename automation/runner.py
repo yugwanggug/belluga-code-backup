@@ -21,6 +21,44 @@ STATE = Path("/var/lib/multibank-backup")
 BRANCH = "vps-code-backups"
 REPO = "git@github.com:yugwanggug/belluga-code-backup.git"
 
+class BackupFailure(RuntimeError):
+    def __init__(self, safe_code):
+        self.safe_code = safe_code
+        super().__init__(safe_code)
+
+
+def r2_failure_code(output):
+    """Only fixed classifications may leave private subprocess output."""
+    reasons = {
+        "Required restoration configuration is missing": "r2_missing_required_configuration",
+        "Existing encrypted backup repository is unavailable": "r2_repository_unavailable",
+        "Insufficient temporary disk space": "r2_insufficient_disk_space",
+        "Consistent database dump failed; details kept private": "r2_database_dump_failed",
+        "Restic backup failed (exit 1)": "r2_upload_failed",
+        "Restic backup failed (exit 3)": "r2_incomplete_source_read",
+    }
+    stages = {
+        "target_verified", "verified_backup_tool",
+        "private_encrypted_repository_ready", "consistent_database_dump_ready",
+        "encrypted_snapshot_uploaded",
+    }
+    stage = None
+    for line in output.splitlines():
+        try:
+            event = json.loads(line)
+        except (ValueError, TypeError):
+            continue
+        if not isinstance(event, dict):
+            continue
+        if event.get("event") == "backup_failed":
+            reason = event.get("reason")
+            if isinstance(reason, str) and reason in reasons:
+                return reasons[reason]
+        if event.get("event") in stages:
+            stage = event["event"]
+    return "r2_failed_after_" + stage if stage else "r2_backup_failed"
+
+
 def slot_at(now):
     day = int(now // 86400) * 86400
     return day + 54000 if now >= day + 54000 else day + 10800 if now >= day + 10800 else day - 32400
@@ -156,7 +194,7 @@ def r2_backup(config, work):
         input=json.dumps(payload) + "\n" + code, stdout=subprocess.PIPE,
         stderr=subprocess.PIPE, text=True, timeout=1200)
     if proc.returncode:
-        raise RuntimeError("Encrypted R2 backup failed")
+        raise BackupFailure(r2_failure_code(proc.stdout))
     events = [json.loads(line) for line in proc.stdout.splitlines() if line.startswith("{")]
     receipt = next(item["receipt"] for item in events
                    if item.get("event") == "ready_for_isolated_database_restore")
@@ -201,9 +239,12 @@ def main():
         report(config, "/report", {**common, "job": job, "status": "running"})
         try:
             results[job] = {"status": "success", "receipt": function(config, work)}
-        except Exception:
+        except Exception as error:
             # Never send command errors, DB contents, filenames, or credentials.
-            results[job] = {"status": "failed"}
+            code = error.safe_code if isinstance(error, BackupFailure) else "backup_job_failed"
+            results[job] = {"status": "failed", "error_code": code}
+            print(json.dumps({"event": "backup_job_failed", "job": job,
+                              "error_code": code}), flush=True)
         payload = {**common, "job": job, "status": results[job]["status"]}
         delivered = report(config, "/report", payload)
         outbox = STATE / ("report-" + str(slot) + "-" + job + ".json")
