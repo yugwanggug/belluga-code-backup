@@ -2,6 +2,7 @@
 import concurrent.futures
 import datetime
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -209,6 +210,9 @@ def main():
     target = config["target"]
     if os.uname().nodename != target["expected_hostname"]:
         raise RuntimeError("Server identity mismatch")
+    if target.get("machine_identity_sha256") and hashlib.sha256(
+            Path("/etc/machine-id").read_bytes()).hexdigest() != target["machine_identity_sha256"]:
+        raise RuntimeError("Server machine identity mismatch")
     if "--retry-reports" in sys.argv:
         for outbox in STATE.glob("report-*.json"):
             if report(config, "/report", json.loads(outbox.read_text())):

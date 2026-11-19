@@ -43,10 +43,3 @@ multibankgroupkorea.com과 실제 실행 파일을 대조해 확인한 서버입
 이 작업은 요청 시점의 단회 백업입니다. 자동 실행 일정이나 기존 DB 백업 방식을
 변경하지 않으며, 기존 백업을 삭제하거나 정리하지 않습니다.
 VPS에서 발견하지 못한 별도 외부 저장소가 있다면 그 데이터는 별도로 백업해야 합니다.
-
-## Shared HOSTKEY VPS
-This repository restores ORVANTA only. postgres-roles.sql contains the ORVANTA
-application role, not other tenants' roles. Install PostgreSQL 16 and restore the
-application role/database; do not replace cluster-wide configuration or unrelated
-virtual hosts. The ORVANTA service uses internal port 3001. Restore its own
-virtual host, certificate lineage, environment file, and backup configuration.

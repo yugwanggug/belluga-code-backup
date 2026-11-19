@@ -29,6 +29,9 @@ def main():
     credentials = INPUT["credentials"]
     if os.uname().nodename != target["expected_hostname"]:
         raise RuntimeError("Target hostname mismatch")
+    if target.get("machine_identity_sha256") and file_sha256(
+            Path("/etc/machine-id")) != target["machine_identity_sha256"]:
+        raise RuntimeError("Target machine identity mismatch")
     app = Path(target["application_directory"])
     before = service_state(target["service_unit"])
     if before.get("ActiveState") != "active":

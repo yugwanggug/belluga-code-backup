@@ -28,7 +28,7 @@ function kst(timestamp) {
 function notification(run, result, recovery = false) {
   const prefix = run.test ? "[시험] " : "";
   const title = recovery ? "백업 결과 갱신" : result.success ? "백업 성공" : "백업 실패·미확인";
-  const lines = [`${prefix}[멀티뱅크 ${title}]`, `${run.test ? "시험" : "예약"} 시각: ${kst(run.slot)} (한국시간)`];
+  const lines = [`${prefix}[SPX GLOBAL ${title}]`, `${run.test ? "시험" : "예약"} 시각: ${kst(run.slot)} (한국시간)`];
   for (const job of JOBS) {
     const name = job === "github" ? "GitHub 코드 백업" : "Cloudflare R2 데이터 백업";
     const state = result.statuses[job];
