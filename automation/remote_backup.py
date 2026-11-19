@@ -154,6 +154,12 @@ def main():
         proc = subprocess.run(command, capture_output=True, text=True, check=True)
         versions[command[0]] = proc.stdout.strip()
     (metadata / "runtime-versions.json").write_text(json.dumps(versions, indent=2))
+    import pwd
+    account = pwd.getpwnam("vora")
+    (metadata / "service-account.json").write_text(json.dumps({
+        "name": account.pw_name, "uid": account.pw_uid, "gid": account.pw_gid,
+        "home": account.pw_dir, "shell": account.pw_shell,
+    }, indent=2))
     (metadata / "RECOVERY.md").write_text(INPUT["recovery_document"])
     manifest = {file.name: file_sha256(file) for file in metadata.iterdir() if file.is_file()}
     (metadata / "metadata-checksums.json").write_text(json.dumps(manifest, indent=2))
